@@ -390,42 +390,11 @@
         pointer-events: none;
     }
 
-    /* Label-posities; de JS kiest per pin de eerste positie waar geen overlap ontstaat. */
-    #{{ $mapId }} .kaart-pin-label.pos-bottom {
-        bottom: auto;
-        top: calc(100% + 8px);
-    }
-
-    #{{ $mapId }} .kaart-pin-label.pos-right {
-        bottom: auto;
-        top: 50%;
-        left: calc(100% + 8px);
-        transform: translateY(-50%);
-    }
-
-    #{{ $mapId }} .kaart-pin-label.pos-left {
-        bottom: auto;
-        top: 50%;
-        left: auto;
-        right: calc(100% + 8px);
-        transform: translateY(-50%);
-    }
-
-    /* Past nergens zonder overlap: label pas tonen bij hover/focus. */
-    #{{ $mapId }} .kaart-pin-label.is-collapsed {
-        opacity: 0;
-        transition: opacity 0.15s ease-in-out;
-    }
-
     #{{ $mapId }} .kaart-pin:hover,
     #{{ $mapId }} .kaart-pin:focus-visible {
         z-index: 20;
     }
 
-    #{{ $mapId }} .kaart-pin:hover .kaart-pin-label.is-collapsed,
-    #{{ $mapId }} .kaart-pin:focus-visible .kaart-pin-label.is-collapsed {
-        opacity: 1;
-    }
 
     #{{ $mapId }} .kaart-pin-label.default-label-color {
         color: #fff;
@@ -520,59 +489,79 @@
 
         var activePinEl = null;
 
-        // Voorkomt dat pin-labels over elkaar heen liggen: per label wordt de eerste positie
-        // (boven, onder, rechts, links) gekozen die niet botst met reeds geplaatste labels of
-        // met pins. Past er niets, dan wordt het label pas bij hover/focus getoond.
+        // Voorkomt dat pin-labels over elkaar of over andere pins heen liggen. Per label worden
+        // posities rond de pin geprobeerd (boven, onder, rechts, links en diagonaal, op
+        // oplopende afstand); de eerste zonder botsing wint. Past er niets, dan wordt de
+        // positie met de minste overlap gebruikt. Labels blijven dus altijd zichtbaar.
         var labelLayoutQueued = false;
-        var labelPositions = ['pos-top', 'pos-bottom', 'pos-right', 'pos-left'];
 
-        function rectsOverlap(a, b, pad) {
-            return !(a.right + pad <= b.left || a.left - pad >= b.right || a.bottom + pad <= b.top || a.top - pad >= b.bottom);
+        function overlapArea(a, b, pad) {
+            var w = Math.min(a.right + pad, b.right) - Math.max(a.left - pad, b.left);
+            var h = Math.min(a.bottom + pad, b.bottom) - Math.max(a.top - pad, b.top);
+            return (w > 0 ? w : 0) * (h > 0 ? h : 0);
+        }
+
+        function labelCandidates(w, h) {
+            var r = 12;
+            var list = [];
+            [6, 22, 40, 60].forEach(function (g) {
+                var dx = r + g + w / 2;
+                var dy = r + g + h / 2;
+                var ddx = r * 0.7 + g + w / 2;
+                var ddy = r * 0.7 + g + h / 2;
+                list.push([0, -dy], [0, dy], [dx, 0], [-dx, 0], [ddx, -ddy], [-ddx, -ddy], [ddx, ddy], [-ddx, ddy]);
+            });
+            return list;
+        }
+
+        function placeLabel(label, x, y) {
+            label.style.bottom = 'auto';
+            label.style.right = 'auto';
+            label.style.left = '50%';
+            label.style.top = '50%';
+            label.style.transform = 'translate(calc(-50% + ' + x + 'px), calc(-50% + ' + y + 'px))';
         }
 
         function layoutLabels() {
             labelLayoutQueued = false;
             var pinEls = Array.prototype.slice.call(mapEl.querySelectorAll('.kaart-pin'));
-            var entries = pinEls.map(function (pinEl) {
-                return { pin: pinEl, label: pinEl.querySelector('.kaart-pin-label') };
+            var pinRects = pinEls.map(function (pinEl) { return pinEl.getBoundingClientRect(); });
+            var entries = pinEls.map(function (pinEl, idx) {
+                return { pin: pinEl, rect: pinRects[idx], label: pinEl.querySelector('.kaart-pin-label') };
             }).filter(function (entry) { return entry.label; });
 
-            entries.forEach(function (entry) {
-                entry.label.classList.remove('pos-top', 'pos-bottom', 'pos-right', 'pos-left', 'is-collapsed');
-            });
+            // Van boven naar beneden, zodat de volgorde stabiel is.
+            entries.sort(function (a, b) { return a.rect.top - b.rect.top; });
 
-            var pinRects = pinEls.map(function (pinEl) { return pinEl.getBoundingClientRect(); });
             var placed = [];
 
-            // Van boven naar beneden, zodat de volgorde stabiel is.
-            entries.sort(function (a, b) { return a.pin.getBoundingClientRect().top - b.pin.getBoundingClientRect().top; });
-
             entries.forEach(function (entry) {
-                var chosen = null;
-                for (var i = 0; i < labelPositions.length; i++) {
-                    if (chosen) {
+                var label = entry.label;
+                placeLabel(label, 0, 0);
+                var base = label.getBoundingClientRect();
+                var cands = labelCandidates(base.width, base.height);
+                var best = null;
+
+                for (var i = 0; i < cands.length; i++) {
+                    placeLabel(label, cands[i][0], cands[i][1]);
+                    var rect = label.getBoundingClientRect();
+                    var cost = 0;
+                    placed.forEach(function (other) { cost += overlapArea(rect, other, 2); });
+                    pinRects.forEach(function (pr, idx) {
+                        if (pinEls[idx] !== entry.pin) {
+                            cost += overlapArea(rect, pr, 2);
+                        }
+                    });
+                    if (best === null || cost < best.cost) {
+                        best = { cost: cost, x: cands[i][0], y: cands[i][1], rect: rect };
+                    }
+                    if (cost === 0) {
                         break;
                     }
-                    entry.label.classList.remove('pos-top', 'pos-bottom', 'pos-right', 'pos-left');
-                    entry.label.classList.add(labelPositions[i]);
-                    var rect = entry.label.getBoundingClientRect();
-                    var clash = placed.some(function (other) { return rectsOverlap(rect, other, 2); }) ||
-                        pinRects.some(function (pr, idx) { if (pinEls[idx] === entry.pin) {
-                            return false;
-                        }
-                        return rectsOverlap(rect, pr, 2);
-                    });
-                    if (!clash) {
-                        chosen = rect;
-                    }
                 }
 
-                if (chosen) {
-                    placed.push(chosen);
-                } else {
-                    entry.label.classList.remove('pos-bottom', 'pos-right', 'pos-left');
-                    entry.label.classList.add('pos-top', 'is-collapsed');
-                }
+                placeLabel(label, best.x, best.y);
+                placed.push(best.rect);
             });
         }
 
