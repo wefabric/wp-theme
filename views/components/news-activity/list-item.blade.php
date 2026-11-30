@@ -12,8 +12,8 @@
             $postSummary = substr($postSummary, 0, $maxSummaryLength - 3) . '...';
         }
     $postDate = get_the_date('j F, Y', $post);
-    $postAuthorId = get_post_field('post_author', $post);
-    $postAuthorName = get_the_author_meta('display_name', $postAuthorId);
+    $postAuthorId = (int) get_post_field('post_author', $post);
+    $showPostAuthor = \Theme\Helpers\Author::shouldShow($postAuthorId);
     $postCategories = get_the_category($post);
 
      // Sort dates array based on date
@@ -169,8 +169,8 @@
                     <p class="text-{{ $newsTextColor }} mt-3 mb-2">{!! $postSummary !!}</p>
                 @endif
 
-                @if (!empty($visibleElements) && in_array('author', $visibleElements) && !empty($postAuthorName))
-                    <p class="mt-4 text-{{ $newsTextColor }}">Geschreven door {{ $postAuthorName }}</p>
+                @if (!empty($visibleElements) && in_array('author', $visibleElements) && $showPostAuthor)
+                    <p class="mt-4 text-{{ $newsTextColor }}">@include('components.author.written-by', ['authorId' => $postAuthorId])</p>
                 @endif
             </div>
             @if (!empty($visibleElements) && in_array('button', $visibleElements))

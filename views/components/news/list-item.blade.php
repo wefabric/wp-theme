@@ -14,8 +14,8 @@
             $postSummary = substr($postSummary, 0, $maxSummaryLength - 3) . '...';
         }
     $postDate = get_the_date('j F, Y', $post);
-    $postAuthorId = get_post_field('post_author', $post);
-    $postAuthorName = get_the_author_meta('display_name', $postAuthorId);
+    $postAuthorId = (int) get_post_field('post_author', $post);
+    $showPostAuthor = \Theme\Helpers\Author::shouldShow($postAuthorId);
     $postCategories = get_the_category($post);
 @endphp
 
@@ -119,8 +119,8 @@
                     <div class="news-summary text-{{ $newsTextColor }} mt-3 mb-2">{!! $postSummary !!}</div>
                 @endif
 
-                @if (!empty($visibleElements) && in_array('author', $visibleElements) && !empty($postAuthorName))
-                    <div class="news-author mt-4 text-{{ $newsTextColor }}">Geschreven door {!! $postAuthorName !!}</div>
+                @if (!empty($visibleElements) && in_array('author', $visibleElements) && $showPostAuthor)
+                    <div class="news-author mt-4 text-{{ $newsTextColor }}">@include('components.author.written-by', ['authorId' => $postAuthorId])</div>
                 @endif
 
                 @if (!empty($visibleElements) && in_array('date', $visibleElements) && !empty($postDate))

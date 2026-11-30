@@ -203,6 +203,27 @@
             "ui_off_text": ""
         },
         {
+            "key": "field_6a3e8c41d27b5",
+            "label": "Auteur tonen",
+            "name": "show_author",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Toon \"Geschreven door\" boven de titel. Alleen op berichten.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 1,
+            "allow_in_bindings": 1,
+            "ui": 0,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
             "key": "field_64a430e4d8e3e",
             "label": "Tekst",
             "name": "text",
@@ -2105,5 +2126,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1784900598
+    "modified": 1795188207
 }

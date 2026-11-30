@@ -28,6 +28,9 @@
     $showTitle = $block['data']['show_title'] ?? true;
     $text = $block['data']['text'] ?? '';
     $textColor = $block['data']['text_color'] ?? '';
+    $showAuthor = $block['data']['show_author'] ?? true;
+    $postAuthorId = $showAuthor && is_singular('post') ? (int) get_post_field('post_author', get_the_ID()) : 0;
+    $showPostAuthor = $postAuthorId && \Theme\Helpers\Author::shouldShow($postAuthorId);
 
     $contentImageId = $block['data']['content_image'] ?? '';
     $contentImageAlt = get_post_meta($contentImageId, '_wp_attachment_image_alt', true);
@@ -266,6 +269,9 @@
 
                 @if ($breadcrumbsEnabled && $breadcrumbsLocation === 'inside' &&!is_front_page())
                     @include('components.breadcrumbs.index')
+                @endif
+                @if ($showPostAuthor)
+                    <div class="header-author mt-2 text-{{ $textColor }}">@include('components.author.written-by', ['authorId' => $postAuthorId])</div>
                 @endif
             </div>
             @if ($contentImageId || $fileId)

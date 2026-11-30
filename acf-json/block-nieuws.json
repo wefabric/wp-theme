@@ -653,7 +653,8 @@
                 "show_category": "Toon nieuwsberichten van een categorie",
                 "show_specific": "Toon specifieke nieuwsberichten",
                 "show_random": "Toon willekeurige nieuwsberichten",
-                "show_latest": "Toon laatste nieuwsberichten"
+                "show_latest": "Toon laatste nieuwsberichten",
+                "show_author": "Toon nieuwsberichten van deze werknemer (alleen op werknemerspagina's)"
             },
             "default_value": "show_all",
             "return_format": "value",
@@ -2611,5 +2612,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1759218511
+    "modified": 1795097181
 }
