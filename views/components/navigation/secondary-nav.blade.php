@@ -129,7 +129,7 @@
                                     </a>
                                 @endif
                             @endforeach
-                        @elseif (in_array('phone', $options['secondary_menu_show_elements']))
+                        @elseif (in_array('phone', $options['secondary_menu_show_elements']) && !empty($phone))
                             <a class="phone-link group flex items-center gap-2" href="{{ $phone->uri() }}"
                                title="Telefoonnummer">
                                 <i class="p-1.5 flex justify-center items-center bg-primary-light group-hover:bg-primary-dark rounded-lg fa-solid fa-phone"></i>
