@@ -549,12 +549,19 @@
 
             entries.forEach(function (entry) {
                 var chosen = null;
-                for (var i = 0; i < labelPositions.length && !chosen; i++) {
+                for (var i = 0; i < labelPositions.length; i++) {
+                    if (chosen) {
+                        break;
+                    }
                     entry.label.classList.remove('pos-top', 'pos-bottom', 'pos-right', 'pos-left');
                     entry.label.classList.add(labelPositions[i]);
                     var rect = entry.label.getBoundingClientRect();
                     var clash = placed.some(function (other) { return rectsOverlap(rect, other, 2); }) ||
-                        pinRects.some(function (pr, idx) { return pinEls[idx] !== entry.pin && rectsOverlap(rect, pr, 2); });
+                        pinRects.some(function (pr, idx) { if (pinEls[idx] === entry.pin) {
+                            return false;
+                        }
+                        return rectsOverlap(rect, pr, 2);
+                    });
                     if (!clash) {
                         chosen = rect;
                     }
@@ -845,6 +852,24 @@
                 activePinEl = null;
             });
         }
+
+        // Escape sluit de popup.
+        document.addEventListener('keydown', function (event) {
+            if (event.key !== 'Escape') {
+                return;
+            }
+            if (!popup) {
+                return;
+            }
+            if (popup.classList.contains('hidden')) {
+                return;
+            }
+            popup.classList.add('hidden');
+            if (activePinEl) {
+                activePinEl.focus();
+            }
+            activePinEl = null;
+        });
 
         document.addEventListener('click', function (event) {
             if (!popup) {
