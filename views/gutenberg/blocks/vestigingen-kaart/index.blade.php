@@ -390,6 +390,16 @@
         pointer-events: none;
     }
 
+    #{{ $mapId }} .kaart-pin-line {
+        display: none;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        height: 2px;
+        transform-origin: 0 50%;
+        pointer-events: none;
+    }
+
     #{{ $mapId }} .kaart-pin:hover,
     #{{ $mapId }} .kaart-pin:focus-visible {
         z-index: 20;
@@ -504,12 +514,12 @@
         function labelCandidates(w, h) {
             var r = 12;
             var list = [];
-            [6, 22, 40, 60].forEach(function (g) {
+            [4, 14, 26, 40, 60].forEach(function (g) {
                 var dx = r + g + w / 2;
                 var dy = r + g + h / 2;
                 var ddx = r * 0.7 + g + w / 2;
                 var ddy = r * 0.7 + g + h / 2;
-                list.push([0, -dy], [0, dy], [dx, 0], [-dx, 0], [ddx, -ddy], [-ddx, -ddy], [ddx, ddy], [-ddx, ddy]);
+                list.push([dx, 0], [-dx, 0], [0, -dy], [0, dy], [ddx, -ddy], [-ddx, -ddy], [ddx, ddy], [-ddx, ddy]);
             });
             return list;
         }
@@ -520,6 +530,53 @@
             label.style.left = '50%';
             label.style.top = '50%';
             label.style.transform = 'translate(calc(-50% + ' + x + 'px), calc(-50% + ' + y + 'px))';
+        }
+
+        // Dunne verbindingslijn van de pin naar het label, zodat duidelijk is welk label bij
+        // welke pin hoort (ook als het label wat verderop moest worden gezet).
+        function updateLeader(pinEl, label, x, y, w, h) {
+            var line = pinEl.querySelector('.kaart-pin-line');
+            if (!line) {
+                line = document.createElement('span');
+                line.className = 'kaart-pin-line';
+                pinEl.insertBefore(line, pinEl.firstChild);
+            }
+            var tx = Math.max(x - w / 2, Math.min(0, x + w / 2));
+            var ty = Math.max(y - h / 2, Math.min(0, y + h / 2));
+            var dist = Math.sqrt(tx * tx + ty * ty);
+            var start = 10;
+            if (dist <= start + 6) {
+                line.style.display = 'none';
+                return;
+            }
+            var ux = tx / dist;
+            var uy = ty / dist;
+            line.style.display = 'block';
+            line.style.width = (dist - start) + 'px';
+            line.style.background = window.getComputedStyle(label).backgroundColor;
+            line.style.transform = 'translate(' + (ux * start) + 'px, ' + (uy * start) + 'px) rotate(' + Math.atan2(uy, ux) + 'rad) translateY(-50%)';
+        }
+
+        // Straf als de verbindingslijn (pin-midden naar dichtstbijzijnde punt van het label)
+        // dwars door een andere pin of een ander label loopt.
+        function leaderCrossings(pinRect, rect, otherRects) {
+            var cx = pinRect.left + pinRect.width / 2;
+            var cy = pinRect.top + pinRect.height / 2;
+            var tx = Math.max(rect.left, Math.min(cx, rect.right));
+            var ty = Math.max(rect.top, Math.min(cy, rect.bottom));
+            var hits = 0;
+            otherRects.forEach(function (o) {
+                for (var k = 1; k < 10; k++) {
+                    var px = cx + (tx - cx) * k / 10;
+                    var py = cy + (ty - cy) * k / 10;
+                    var outside = px <= o.left - 1 || px >= o.right + 1 || py <= o.top - 1 || py >= o.bottom + 1;
+                    if (!outside) {
+                        hits++;
+                        break;
+                    }
+                }
+            });
+            return hits;
         }
 
         function layoutLabels() {
@@ -552,6 +609,8 @@
                             cost += overlapArea(rect, pr, 2);
                         }
                     });
+                    var obstacles = placed.concat(pinRects.filter(function (pr, idx) { return pinEls[idx] !== entry.pin; }));
+                    cost += leaderCrossings(entry.rect, rect, obstacles) * 400;
                     if (best === null || cost < best.cost) {
                         best = { cost: cost, x: cands[i][0], y: cands[i][1], rect: rect };
                     }
@@ -561,6 +620,7 @@
                 }
 
                 placeLabel(label, best.x, best.y);
+                updateLeader(entry.pin, label, best.x, best.y, base.width, base.height);
                 placed.push(best.rect);
             });
         }
