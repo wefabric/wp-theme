@@ -390,6 +390,43 @@
         pointer-events: none;
     }
 
+    /* Label-posities; de JS kiest per pin de eerste positie waar geen overlap ontstaat. */
+    #{{ $mapId }} .kaart-pin-label.pos-bottom {
+        bottom: auto;
+        top: calc(100% + 8px);
+    }
+
+    #{{ $mapId }} .kaart-pin-label.pos-right {
+        bottom: auto;
+        top: 50%;
+        left: calc(100% + 8px);
+        transform: translateY(-50%);
+    }
+
+    #{{ $mapId }} .kaart-pin-label.pos-left {
+        bottom: auto;
+        top: 50%;
+        left: auto;
+        right: calc(100% + 8px);
+        transform: translateY(-50%);
+    }
+
+    /* Past nergens zonder overlap: label pas tonen bij hover/focus. */
+    #{{ $mapId }} .kaart-pin-label.is-collapsed {
+        opacity: 0;
+        transition: opacity 0.15s ease-in-out;
+    }
+
+    #{{ $mapId }} .kaart-pin:hover,
+    #{{ $mapId }} .kaart-pin:focus-visible {
+        z-index: 20;
+    }
+
+    #{{ $mapId }} .kaart-pin:hover .kaart-pin-label.is-collapsed,
+    #{{ $mapId }} .kaart-pin:focus-visible .kaart-pin-label.is-collapsed {
+        opacity: 1;
+    }
+
     #{{ $mapId }} .kaart-pin-label.default-label-color {
         color: #fff;
     }
@@ -483,6 +520,67 @@
 
         var activePinEl = null;
 
+        // Voorkomt dat pin-labels over elkaar heen liggen: per label wordt de eerste positie
+        // (boven, onder, rechts, links) gekozen die niet botst met reeds geplaatste labels of
+        // met pins. Past er niets, dan wordt het label pas bij hover/focus getoond.
+        var labelLayoutQueued = false;
+        var labelPositions = ['pos-top', 'pos-bottom', 'pos-right', 'pos-left'];
+
+        function rectsOverlap(a, b, pad) {
+            return !(a.right + pad <= b.left || a.left - pad >= b.right || a.bottom + pad <= b.top || a.top - pad >= b.bottom);
+        }
+
+        function layoutLabels() {
+            labelLayoutQueued = false;
+            var pinEls = Array.prototype.slice.call(mapEl.querySelectorAll('.kaart-pin'));
+            var entries = pinEls.map(function (pinEl) {
+                return { pin: pinEl, label: pinEl.querySelector('.kaart-pin-label') };
+            }).filter(function (entry) { return entry.label; });
+
+            entries.forEach(function (entry) {
+                entry.label.classList.remove('pos-top', 'pos-bottom', 'pos-right', 'pos-left', 'is-collapsed');
+            });
+
+            var pinRects = pinEls.map(function (pinEl) { return pinEl.getBoundingClientRect(); });
+            var placed = [];
+
+            // Van boven naar beneden, zodat de volgorde stabiel is.
+            entries.sort(function (a, b) { return a.pin.getBoundingClientRect().top - b.pin.getBoundingClientRect().top; });
+
+            entries.forEach(function (entry) {
+                var chosen = null;
+                for (var i = 0; i < labelPositions.length && !chosen; i++) {
+                    entry.label.classList.remove('pos-top', 'pos-bottom', 'pos-right', 'pos-left');
+                    entry.label.classList.add(labelPositions[i]);
+                    var rect = entry.label.getBoundingClientRect();
+                    var clash = placed.some(function (other) { return rectsOverlap(rect, other, 2); }) ||
+                        pinRects.some(function (pr, idx) { return pinEls[idx] !== entry.pin && rectsOverlap(rect, pr, 2); });
+                    if (!clash) {
+                        chosen = rect;
+                    }
+                }
+
+                if (chosen) {
+                    placed.push(chosen);
+                } else {
+                    entry.label.classList.remove('pos-bottom', 'pos-right', 'pos-left');
+                    entry.label.classList.add('pos-top', 'is-collapsed');
+                }
+            });
+        }
+
+        function queueLabelLayout() {
+            if (labelLayoutQueued) {
+                return;
+            }
+            labelLayoutQueued = true;
+            window.requestAnimationFrame(layoutLabels);
+        }
+
+        window.addEventListener('resize', queueLabelLayout);
+        window.addEventListener('load', queueLabelLayout);
+        queueLabelLayout();
+
         function positionPopupAt(pinEl) {
             if (!popup || !pinEl) {
                 return;
@@ -553,6 +651,8 @@
                 for (var i = 0; i < pinEls.length; i++) {
                     pinEls[i].style.setProperty('--kaart-pin-scale', pinScale);
                 }
+
+                queueLabelLayout();
 
                 // Popup mee laten bewegen met de pin zolang die open staat.
                 if (activePinEl) {
