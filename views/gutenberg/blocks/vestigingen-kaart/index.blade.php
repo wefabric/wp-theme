@@ -303,8 +303,33 @@
         width: 100%;
         overflow: hidden;
         cursor: grab;
-        touch-action: none;
+        touch-action: pan-y;
         background: #f2f2f2;
+    }
+
+    #{{ $mapId }} .kaart-viewport.is-zoomed {
+        touch-action: none;
+    }
+
+    #{{ $mapId }} .kaart-zoom-hint {
+        position: absolute;
+        z-index: 40;
+        left: 50%;
+        top: 12px;
+        transform: translateX(-50%);
+        padding: 6px 12px;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.75);
+        color: #fff;
+        font-size: 13px;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.2s ease-in-out;
+        white-space: nowrap;
+    }
+
+    #{{ $mapId }} .kaart-zoom-hint.is-visible {
+        opacity: 1;
     }
 
     #{{ $mapId }} .kaart-viewport.is-panning {
@@ -504,6 +529,7 @@
         // oplopende afstand); de eerste zonder botsing wint. Past er niets, dan wordt de
         // positie met de minste overlap gebruikt. Labels blijven dus altijd zichtbaar.
         var labelLayoutQueued = false;
+        var labelLayoutTimer = null;
 
         function overlapArea(a, b, pad) {
             var w = Math.min(a.right + pad, b.right) - Math.max(a.left - pad, b.left);
@@ -631,6 +657,11 @@
             }
             labelLayoutQueued = true;
             window.requestAnimationFrame(layoutLabels);
+
+            // De pins hebben een korte schaal-transitie; na afloop opnieuw meten zodat de
+            // posities kloppen met de definitieve pin-grootte.
+            window.clearTimeout(labelLayoutTimer);
+            labelLayoutTimer = window.setTimeout(layoutLabels, 220);
         }
 
         window.addEventListener('resize', queueLabelLayout);
@@ -778,7 +809,31 @@
                 });
             }
 
+            // Zoomen met het scrollwiel alleen met Ctrl/Cmd (of pinch op een trackpad), zodat
+            // normaal scrollen over de kaart de pagina blijft scrollen.
+            var hintTimer = null;
+            var hintEl = null;
+
+            function showZoomHint() {
+                if (!hintEl) {
+                    hintEl = document.createElement('div');
+                    hintEl.className = 'kaart-zoom-hint';
+                    hintEl.textContent = 'Houd Ctrl (of ⌘) ingedrukt en scroll om te zoomen';
+                    viewport.appendChild(hintEl);
+                }
+                hintEl.classList.add('is-visible');
+                window.clearTimeout(hintTimer);
+                hintTimer = window.setTimeout(function () {
+                    hintEl.classList.remove('is-visible');
+                }, 1200);
+            }
+
             viewport.addEventListener('wheel', function (event) {
+                var wantsZoom = event.ctrlKey || event.metaKey;
+                if (!wantsZoom) {
+                    showZoomHint();
+                    return;
+                }
                 event.preventDefault();
                 var rect = viewport.getBoundingClientRect();
                 var originX = event.clientX - rect.left;
