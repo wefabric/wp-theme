@@ -33,6 +33,12 @@
         $establishment = \Wefabric\WPEstablishments\Establishment::primary();
     }
 
+    $footerChannels = collect($option['channels'] ?? [])->filter(function ($social) {
+        $link = $social['url'] ?? '';
+        $url = trim((string) (is_array($link) ? ($link['url'] ?? '') : $link));
+        return $url !== '' && $url !== '#';
+    });
+
     $customText           = $customData['text'] ?? '';
     $customButtonLink     = $customData['button_link'] ?? null;
     $customButtonColor    = $customData['button_color'] ?? 'primary-color';
@@ -92,10 +98,10 @@
                 </div>
             @endif
 
-            @if($showSocials && !empty($option['channels']))
+            @if($showSocials && $footerChannels->isNotEmpty())
                 <div class="footer-top-socials flex items-center gap-3">
                     <span class="footer-top-socials-label">{{ __('Volg ons', 'wefabric') }}</span>
-                    @foreach($option['channels'] as $social)
+                    @foreach($footerChannels as $social)
                         @php
                             $socialLinkData = $social['url'] ?? '';
                             $socialUrl = is_array($socialLinkData) ? ($socialLinkData['url'] ?? '') : $socialLinkData;

@@ -3,11 +3,18 @@
     if (is_array($option) && isset($option['title_color'])) {
         $title_color = $option['title_color'];
     }
+
+    // Kanalen zonder echte link (leeg of '#') niet tonen
+    $channels = collect($option['channels'] ?? [])->filter(function ($social) {
+        $link = $social['url'] ?? '';
+        $url = trim((string) (is_array($link) ? ($link['url'] ?? '') : $link));
+        return $url !== '' && $url !== '#';
+    });
 @endphp
 
-@if(!empty($option) && array_key_exists('channels', $option))
+@if($channels->isNotEmpty())
     <div class="socials mb-4 flex gap-3 items-center flex-wrap">
-        @foreach($option['channels'] as $social)
+        @foreach($channels as $social)
             @php
                 $socialLinkData = $social['url'] ?? '';
                 $socialUrl = is_array($socialLinkData) ? ($socialLinkData['url'] ?? '') : $socialLinkData;
