@@ -303,8 +303,33 @@
         width: 100%;
         overflow: hidden;
         cursor: grab;
-        touch-action: none;
+        touch-action: pan-y;
         background: #f2f2f2;
+    }
+
+    #{{ $mapId }} .kaart-viewport.is-zoomed {
+        touch-action: none;
+    }
+
+    #{{ $mapId }} .kaart-zoom-hint {
+        position: absolute;
+        z-index: 40;
+        left: 50%;
+        top: 12px;
+        transform: translateX(-50%);
+        padding: 6px 12px;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.75);
+        color: #fff;
+        font-size: 13px;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.2s ease-in-out;
+        white-space: nowrap;
+    }
+
+    #{{ $mapId }} .kaart-zoom-hint.is-visible {
+        opacity: 1;
     }
 
     #{{ $mapId }} .kaart-viewport.is-panning {
@@ -389,6 +414,22 @@
         border-radius: 4px;
         pointer-events: none;
     }
+
+    #{{ $mapId }} .kaart-pin-line {
+        display: none;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        height: 2px;
+        transform-origin: 0 50%;
+        pointer-events: none;
+    }
+
+    #{{ $mapId }} .kaart-pin:hover,
+    #{{ $mapId }} .kaart-pin:focus-visible {
+        z-index: 20;
+    }
+
 
     #{{ $mapId }} .kaart-pin-label.default-label-color {
         color: #fff;
@@ -483,6 +524,150 @@
 
         var activePinEl = null;
 
+        // Voorkomt dat pin-labels over elkaar of over andere pins heen liggen. Per label worden
+        // posities rond de pin geprobeerd (boven, onder, rechts, links en diagonaal, op
+        // oplopende afstand); de eerste zonder botsing wint. Past er niets, dan wordt de
+        // positie met de minste overlap gebruikt. Labels blijven dus altijd zichtbaar.
+        var labelLayoutQueued = false;
+        var labelLayoutTimer = null;
+
+        function overlapArea(a, b, pad) {
+            var w = Math.min(a.right + pad, b.right) - Math.max(a.left - pad, b.left);
+            var h = Math.min(a.bottom + pad, b.bottom) - Math.max(a.top - pad, b.top);
+            return (w > 0 ? w : 0) * (h > 0 ? h : 0);
+        }
+
+        function labelCandidates(w, h) {
+            var r = 12;
+            var list = [];
+            [4, 14, 26, 40, 60].forEach(function (g) {
+                var dx = r + g + w / 2;
+                var dy = r + g + h / 2;
+                var ddx = r * 0.7 + g + w / 2;
+                var ddy = r * 0.7 + g + h / 2;
+                list.push([dx, 0], [-dx, 0], [0, -dy], [0, dy], [ddx, -ddy], [-ddx, -ddy], [ddx, ddy], [-ddx, ddy]);
+            });
+            return list;
+        }
+
+        function placeLabel(label, x, y) {
+            label.style.bottom = 'auto';
+            label.style.right = 'auto';
+            label.style.left = '50%';
+            label.style.top = '50%';
+            label.style.transform = 'translate(calc(-50% + ' + x + 'px), calc(-50% + ' + y + 'px))';
+        }
+
+        // Dunne verbindingslijn van de pin naar het label, zodat duidelijk is welk label bij
+        // welke pin hoort (ook als het label wat verderop moest worden gezet).
+        function updateLeader(pinEl, label, x, y, w, h) {
+            var line = pinEl.querySelector('.kaart-pin-line');
+            if (!line) {
+                line = document.createElement('span');
+                line.className = 'kaart-pin-line';
+                pinEl.insertBefore(line, pinEl.firstChild);
+            }
+            var tx = Math.max(x - w / 2, Math.min(0, x + w / 2));
+            var ty = Math.max(y - h / 2, Math.min(0, y + h / 2));
+            var dist = Math.sqrt(tx * tx + ty * ty);
+            var start = 10;
+            if (dist <= start + 6) {
+                line.style.display = 'none';
+                return;
+            }
+            var ux = tx / dist;
+            var uy = ty / dist;
+            line.style.display = 'block';
+            line.style.width = (dist - start) + 'px';
+            line.style.background = window.getComputedStyle(label).backgroundColor;
+            line.style.transform = 'translate(' + (ux * start) + 'px, ' + (uy * start) + 'px) rotate(' + Math.atan2(uy, ux) + 'rad) translateY(-50%)';
+        }
+
+        // Straf als de verbindingslijn (pin-midden naar dichtstbijzijnde punt van het label)
+        // dwars door een andere pin of een ander label loopt.
+        function leaderCrossings(pinRect, rect, otherRects) {
+            var cx = pinRect.left + pinRect.width / 2;
+            var cy = pinRect.top + pinRect.height / 2;
+            var tx = Math.max(rect.left, Math.min(cx, rect.right));
+            var ty = Math.max(rect.top, Math.min(cy, rect.bottom));
+            var hits = 0;
+            otherRects.forEach(function (o) {
+                for (var k = 1; k < 10; k++) {
+                    var px = cx + (tx - cx) * k / 10;
+                    var py = cy + (ty - cy) * k / 10;
+                    var outside = px <= o.left - 1 || px >= o.right + 1 || py <= o.top - 1 || py >= o.bottom + 1;
+                    if (!outside) {
+                        hits++;
+                        break;
+                    }
+                }
+            });
+            return hits;
+        }
+
+        function layoutLabels() {
+            labelLayoutQueued = false;
+            var pinEls = Array.prototype.slice.call(mapEl.querySelectorAll('.kaart-pin'));
+            var pinRects = pinEls.map(function (pinEl) { return pinEl.getBoundingClientRect(); });
+            var entries = pinEls.map(function (pinEl, idx) {
+                return { pin: pinEl, rect: pinRects[idx], label: pinEl.querySelector('.kaart-pin-label') };
+            }).filter(function (entry) { return entry.label; });
+
+            // Van boven naar beneden, zodat de volgorde stabiel is.
+            entries.sort(function (a, b) { return a.rect.top - b.rect.top; });
+
+            var placed = [];
+
+            entries.forEach(function (entry) {
+                var label = entry.label;
+                placeLabel(label, 0, 0);
+                var base = label.getBoundingClientRect();
+                var cands = labelCandidates(base.width, base.height);
+                var best = null;
+
+                for (var i = 0; i < cands.length; i++) {
+                    placeLabel(label, cands[i][0], cands[i][1]);
+                    var rect = label.getBoundingClientRect();
+                    var cost = 0;
+                    placed.forEach(function (other) { cost += overlapArea(rect, other, 2); });
+                    pinRects.forEach(function (pr, idx) {
+                        if (pinEls[idx] !== entry.pin) {
+                            cost += overlapArea(rect, pr, 2);
+                        }
+                    });
+                    var obstacles = placed.concat(pinRects.filter(function (pr, idx) { return pinEls[idx] !== entry.pin; }));
+                    cost += leaderCrossings(entry.rect, rect, obstacles) * 400;
+                    if (best === null || cost < best.cost) {
+                        best = { cost: cost, x: cands[i][0], y: cands[i][1], rect: rect };
+                    }
+                    if (cost === 0) {
+                        break;
+                    }
+                }
+
+                placeLabel(label, best.x, best.y);
+                updateLeader(entry.pin, label, best.x, best.y, base.width, base.height);
+                placed.push(best.rect);
+            });
+        }
+
+        function queueLabelLayout() {
+            if (labelLayoutQueued) {
+                return;
+            }
+            labelLayoutQueued = true;
+            window.requestAnimationFrame(layoutLabels);
+
+            // De pins hebben een korte schaal-transitie; na afloop opnieuw meten zodat de
+            // posities kloppen met de definitieve pin-grootte.
+            window.clearTimeout(labelLayoutTimer);
+            labelLayoutTimer = window.setTimeout(layoutLabels, 220);
+        }
+
+        window.addEventListener('resize', queueLabelLayout);
+        window.addEventListener('load', queueLabelLayout);
+        queueLabelLayout();
+
         function positionPopupAt(pinEl) {
             if (!popup || !pinEl) {
                 return;
@@ -554,6 +739,8 @@
                     pinEls[i].style.setProperty('--kaart-pin-scale', pinScale);
                 }
 
+                queueLabelLayout();
+
                 // Popup mee laten bewegen met de pin zolang die open staat.
                 if (activePinEl) {
                     if (!popup.classList.contains('hidden')) {
@@ -622,7 +809,31 @@
                 });
             }
 
+            // Zoomen met het scrollwiel alleen met Ctrl/Cmd (of pinch op een trackpad), zodat
+            // normaal scrollen over de kaart de pagina blijft scrollen.
+            var hintTimer = null;
+            var hintEl = null;
+
+            function showZoomHint() {
+                if (!hintEl) {
+                    hintEl = document.createElement('div');
+                    hintEl.className = 'kaart-zoom-hint';
+                    hintEl.textContent = 'Houd Ctrl (of ⌘) ingedrukt en scroll om te zoomen';
+                    viewport.appendChild(hintEl);
+                }
+                hintEl.classList.add('is-visible');
+                window.clearTimeout(hintTimer);
+                hintTimer = window.setTimeout(function () {
+                    hintEl.classList.remove('is-visible');
+                }, 1200);
+            }
+
             viewport.addEventListener('wheel', function (event) {
+                var wantsZoom = event.ctrlKey || event.metaKey;
+                if (!wantsZoom) {
+                    showZoomHint();
+                    return;
+                }
                 event.preventDefault();
                 var rect = viewport.getBoundingClientRect();
                 var originX = event.clientX - rect.left;
@@ -745,6 +956,24 @@
                 activePinEl = null;
             });
         }
+
+        // Escape sluit de popup.
+        document.addEventListener('keydown', function (event) {
+            if (event.key !== 'Escape') {
+                return;
+            }
+            if (!popup) {
+                return;
+            }
+            if (popup.classList.contains('hidden')) {
+                return;
+            }
+            popup.classList.add('hidden');
+            if (activePinEl) {
+                activePinEl.focus();
+            }
+            activePinEl = null;
+        });
 
         document.addEventListener('click', function (event) {
             if (!popup) {
