@@ -41,8 +41,10 @@
 
 
     // Tabel
-    $columnCount = $block['data']['table_options_column_count'] ?? 1;
-    $tableDataCount = $block['data']['table_data'] ?? [];
+    // Cast naar int: een lege/ontbrekende waarde (bijv. [] in een nieuw blok) maakt `$row < $tableDataCount` anders
+    // altijd waar (int < array) en daarmee een oneindige lus waardoor het blok blijft laden.
+    $columnCount = max(1, (int) ($block['data']['table_options_column_count'] ?? 1));
+    $tableDataCount = (int) ($block['data']['table_data'] ?? 0);
     $showTableHeaders = $block['data']['table_options_show_table_header'] ?? false;
     $tableHeaderTextColor = $block['data']['table_options_table_header_text_color'] ?? '';
     $tableTextColor = $block['data']['table_options_table_text_color'] ?? '';
