@@ -124,7 +124,7 @@
                                target="_blank" rel="noopener"
                                title="{{ __('Routebeschrijving', 'themosis') }}">
                                 <i class="fa-solid fa-route text-primary"></i>
-                                <span class="align-middle group-hover/link:text-primary group-hover/link:underline">Route</span>
+                                <span class="align-middle group-hover/link:text-primary group-hover/link:underline">{{ __('Route', 'themosis') }}</span>
                             </a>
                         @endif
                     </div>
