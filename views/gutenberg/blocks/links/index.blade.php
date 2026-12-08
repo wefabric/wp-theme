@@ -131,7 +131,7 @@
                         @foreach($links as $link)
                             @if($link['linkText'] && $link['linkUrl'])
                                 <div class="link-item @if ($linkLayout == 'vertical') w-full @else w-fit @endif">
-                                    <a href="{{ $link['linkUrl'] }}" aria-label="Ga naar {{ $link['linkText'] }} pagina"
+                                    <a href="{{ $link['linkUrl'] }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $link['linkText']) }}"
                                        target="{{ $link['linkTarget'] }}" class="flex items-center gap-x-4 group w-fit">
                                         @if($link['linkIcon'])
                                             @php
@@ -151,7 +151,7 @@
                         @foreach($links as $link)
                             @if($link['linkText'] && $link['linkUrl'])
                                 <div class="link-item @if ($linkLayout == 'vertical') w-full @else w-fit @endif">
-                                    <a href="{{ $link['linkUrl'] }}" aria-label="Ga naar {{ $link['linkText'] }} pagina"
+                                    <a href="{{ $link['linkUrl'] }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $link['linkText']) }}"
                                        target="{{ $link['linkTarget'] }}" class="flex items-center gap-x-4 group w-fit">
                                         @if($link['linkImage'])
                                             @include('components.image', [

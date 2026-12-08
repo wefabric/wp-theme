@@ -308,7 +308,7 @@
                                             @endphp
 
                                             <div class="page-item w-fit @if ($flyinEffect) page-hidden @endif" @if($previewUrl) data-preview-url="{{ $previewUrl }}" @endif @if($initialPreviewId && $previewId == $initialPreviewId) data-initial="1" @endif>
-                                                <a href="{{ $pageUrl }}" aria-label="Ga naar {{ $pageTitle }} pagina"
+                                                <a href="{{ $pageUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $pageTitle) }}"
                                                    class="page-title font-bold text-{{ $pageTitleColor }} relative z-20">
                                                     {!! !empty($customPageTitle) ? $customPageTitle : $pageTitle !!}
                                                 </a>
@@ -535,7 +535,7 @@
                                     @endphp
 
                                     <div class="page-item w-fit @if ($flyinEffect) page-hidden @endif" @if($previewUrl) data-preview-url="{{ $previewUrl }}" data-bgpos="{{ get_post_meta($previewId, 'bg_pos_desktop', true) }}" @endif @if($initialBgId && $previewId == $initialBgId) data-initial="1" @endif>
-                                        <a href="{{ $pageUrl }}" aria-label="Ga naar {{ $pageTitle }} pagina"
+                                        <a href="{{ $pageUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $pageTitle) }}"
                                            class="page-title font-bold text-{{ $pageTitleColor }} relative z-20">
                                             {!! !empty($customPageTitle) ? $customPageTitle : $pageTitle !!}
                                         </a>
@@ -736,7 +736,7 @@
                                 @endphp
 
                                 <div class="page-item @if ($flyinEffect) page-hidden @endif">
-                                    <a href="{{ $pageUrl }}" aria-label="Ga naar {{ $pageTitle }} pagina"
+                                    <a href="{{ $pageUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $pageTitle) }}"
                                        class="page-title font-bold text-{{ $pageTitleColor }} relative z-20">
                                         {!! !empty($customPageTitle) ? $customPageTitle : $pageTitle !!}
                                     </a>

@@ -196,7 +196,7 @@
                             @foreach($links as $link)
                                 @if($link['linkText'] && $link['linkUrl'])
                                     <div class="link-item">
-                                        <a href="{{ $link['linkUrl'] }}" aria-label="Ga naar {{ $link['linkText'] }} pagina"
+                                        <a href="{{ $link['linkUrl'] }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $link['linkText']) }}"
                                            target="{{ $link['linkTarget'] }}" class="flex items-center gap-x-4 group">
                                             @if($link['linkIcon'])
                                                 @php

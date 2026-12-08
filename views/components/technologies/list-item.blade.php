@@ -16,9 +16,9 @@
 
         @if ($technologyThumbnailID)
             <div class="@if( $technologyLayout == 'horizontal') max-h-[300px] max-w-[300px] @elseif( $uspLayout == 'vertical') max-h-[360px] @endif overflow-hidden w-full relative rounded-{{ $borderRadius }}">
-                <a href="{{ $technologyUrl }}" aria-label="Ga naar {{ $technologyTitle }}"
+                <a href="{{ $technologyUrl }}" aria-label="{{ sprintf(__('Ga naar %s', 'themosis'), $technologyTitle) }}"
                    class="absolute w-full h-full bg-primary z-10 opacity-0 group-hover:opacity-50 transition-opacity duration-300 ease-in-out">
-                    <span class="sr-only">Ga naar {{ $technologyTitle }}</span>
+                    <span class="sr-only">{{ sprintf(__('Ga naar %s', 'themosis'), $technologyTitle) }}</span>
                 </a>
 
                 @include('components.image', [
@@ -33,7 +33,7 @@
 
         <div class="w-full mt-5 flex flex-col">
             @if (!empty($visibleElements) && in_array('title', $visibleElements))
-                <a href="{{ $technologyUrl }}" aria-label="Ga naar {{ $technologyTitle }}"
+                <a href="{{ $technologyUrl }}" aria-label="{{ sprintf(__('Ga naar %s', 'themosis'), $technologyTitle) }}"
                    class="font-bold text-{{ $tecnologyTitleColor }} text-lg group-hover:text-primary">{{ $technologyTitle }}</a>
             @endif
 

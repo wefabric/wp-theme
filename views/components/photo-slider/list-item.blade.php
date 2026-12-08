@@ -14,7 +14,7 @@
             @if ($imageLinkUrl)
                 <div class="card-overlay absolute w-full h-full ">
                     <a href="{{ $imageLinkUrl }}" target="{{ $imageLinkTarget }}" aria-label="Ga naar {{ $imageLinkTitle }} pagina" class="card-overlay absolute left-0 top-0 w-full h-full bg-primary z-10 opacity-0 group-hover:opacity-50 transition-opacity duration-300 ease-in-out">
-                        <span class="sr-only">Ga naar {{ $imageLinkTitle }} pagina</span>
+                        <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), $imageLinkTitle) }}</span>
                     </a>
                 </div>
             @endif

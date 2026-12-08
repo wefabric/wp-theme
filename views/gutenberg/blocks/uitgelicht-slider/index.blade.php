@@ -116,7 +116,7 @@
                                  <div class="link-item my-4 lg:my-8 relative opacity-50 w-fit" data-slide="{{ $index }}">
 
                                      @if ($item['url'])
-                                         <a href="{{ $item['url']['url'] }}" aria-label="Ga naar {{ $item['title'] }} pagina" class="cursor-pointer">
+                                         <a href="{{ $item['url']['url'] }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $item['title']) }}" class="cursor-pointer">
                                      @endif
                                      <div class="text-{{ $titleColor }} link-title">{{ $item['title'] }}</div>
                                      @if ($item['url'])

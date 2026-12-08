@@ -274,12 +274,12 @@
                                     @php $addr = $contactEstablishment->getAddress(); @endphp
                                     @include('components.link.opening', [
                                         'href' => 'https://www.google.com/maps/search/?api=1&query=' . urlencode($contactEstablishment->name . ', ' . $addr->street . ' ' . $addr->housenumber . $addr->housenumber_addition . ', ' . $addr->postcode . ' ' . $addr->city),
-                                        'alt' => 'Route',
+                                        'alt' => __('Route', 'themosis'),
                                         'class' => 'route-text flex w-fit items-center',
                                         'target' => '_blank'
                                     ])
                                     <i class="fa-solid fa-route mr-3 text-{{ $contactIconColor }} text-md"></i>
-                                    <span>Route</span>
+                                    <span>{{ __('Route', 'themosis') }}</span>
                                     @include('components.link.closing')
                                 @endif
 

@@ -1,5 +1,5 @@
 @php
-    $alt = 'Naar de homepagina';
+    $alt = __('Naar de homepagina', 'themosis');
 @endphp
 
 @include('components.link.opening', [

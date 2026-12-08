@@ -471,7 +471,7 @@
                 case 'whatsapp':
                     return '<a class="kaart-popup-whatsapp flex items-center gap-2 mb-1" href="https://wa.me/' + escapeHtml(String(item.value).replace(/\D+/g, '')) + '" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i><span>' + escapeHtml(item.value) + '</span></a>';
                 case 'route':
-                    return '<a class="kaart-popup-route flex items-center gap-2 mb-1" href="' + escapeHtml(item.href) + '" target="_blank" rel="noopener"><i class="fa-solid fa-route"></i><span>Route</span></a>';
+                    return '<a class="kaart-popup-route flex items-center gap-2 mb-1" href="' + escapeHtml(item.href) + '" target="_blank" rel="noopener"><i class="fa-solid fa-route"></i><span>' + @json(__('Route', 'themosis')) + '</span></a>';
                 case 'kvk_number':
                     return '<p class="kaart-popup-kvk mb-1">KvK: ' + escapeHtml(item.value) + '</p>';
                 case 'vat_number':

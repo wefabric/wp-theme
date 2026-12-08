@@ -257,9 +257,9 @@
                                                         <a class="route-link group flex items-center gap-2 w-fit"
                                                            href="https://www.google.com/maps/search/?api=1&query={{ urlencode($establishment_title . ', ' . $street . ' ' . $full_house_number . ', ' . $postcode . ' ' . $city) }}"
                                                            target="_blank" rel="noopener"
-                                                           title="Route">
+                                                           title="{{ __('Route', 'themosis') }}">
                                                             <i class="fa-solid fa-route text-primary"></i>
-                                                            <span class="align-middle group-hover:text-primary group-hover:underline">Route</span>
+                                                            <span class="align-middle group-hover:text-primary group-hover:underline">{{ __('Route', 'themosis') }}</span>
                                                         </a>
                                                     </div>
                                                 @endif
@@ -300,7 +300,7 @@
                     {{-- Socials (1x voor de hele website, niet per vestiging) --}}
                     @if (!empty($visibleElements) && in_array('socials', $visibleElements) && !empty($options) && array_key_exists('channels', $options))
                         <div class="socials text-{{ $textColor }}">
-                            <div class="socials-text font-bold mb-2">Volg ons</div>
+                            <div class="socials-text font-bold mb-2">{{ __('Volg ons', 'themosis') }}</div>
                             <div class="socials flex gap-3 items-center flex-wrap">
                                 @foreach($options['channels'] as $social)
                                     @php
@@ -309,8 +309,8 @@
                                         $socialTarget = is_array($socialLinkData) ? ($socialLinkData['target'] ?? '_blank') : '_blank';
                                     @endphp
                                     <a class="group footer-social social-{{ strtolower($social['name']) }}"
-                                       href="{{ $socialUrl }}" title="{{ $social['name'] }} pagina" target="{{ $socialTarget }}"
-                                       aria-label="Ga naar {{ $social['name'] }}">
+                                       href="{{ $socialUrl }}" title="{{ sprintf(__('%s pagina', 'themosis'), $social['name']) }}" target="{{ $socialTarget }}"
+                                       aria-label="{{ sprintf(__('Ga naar %s', 'themosis'), $social['name']) }}">
                                         <i class="{{ $social['icon'] }} text-xl transition-all group-hover:scale-110"></i>
                                         <span class="screen-reader-only">{{ $social['name'] }}</span>
                                     </a>

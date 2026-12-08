@@ -45,7 +45,7 @@
             @if ($linkUrl)
                 <a href="{{ $linkUrl }}" aria-label="Ga naar {{ $fullName }} pagina"
                    class="card-overlay overlay left-0 top-0 absolute w-full h-full bg-primary z-10 opacity-0 group-hover:opacity-50 transition-opacity duration-300 ease-in-out">
-                    <span class="sr-only">Ga naar {{ $fullName }} pagina</span>
+                    <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), $fullName) }}</span>
                 </a>
             @endif
             @if (!empty($visibleElements) && in_array('category', $visibleElements))

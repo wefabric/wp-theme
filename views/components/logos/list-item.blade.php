@@ -32,7 +32,7 @@
             @if ($logoUrl)
                 <a href="{{ $logoUrl }}" @if($logoLinkType === 'external_link') target="{{ $logoExternalTarget }}" @endif
                 aria-label="Ga naar {{ $logoTitle }} pagina" class="overlay absolute left-0 top-0 w-full h-full bg-primary z-10 opacity-0 group-hover:opacity-30 transition-opacity duration-300 ease-in-out rounded-{{ $borderRadius }}">
-                    <span class="sr-only">Ga naar {{ $logoTitle }} pagina</span>
+                    <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), $logoTitle) }}</span>
                 </a>
             @endif
 

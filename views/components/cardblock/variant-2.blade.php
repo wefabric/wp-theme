@@ -27,7 +27,7 @@
                     @if($linkEnabled)
                     <a href="{{ $pageUrl }}" aria-label="Ga naar {{ $pageTitle }} pagina"
                        class="card-overlay absolute left-0 top-0 w-full h-full @if ($cardOverlayColor) opacity-50 group-hover:opacity-50 bg-{{ $cardOverlayColor }} @else opacity-0 group-hover:opacity-50 bg-primary @endif z-10 transition-opacity duration-300 ease-in-out">
-                        <span class="sr-only">Ga naar {{ !empty($customPageTitle) ? $customPageTitle : $pageTitle }} pagina</span>
+                        <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), !empty($customPageTitle) ? $customPageTitle : $pageTitle) }}</span>
                     </a>
                     @else
                     <div class="card-overlay absolute left-0 top-0 w-full h-full @if ($cardOverlayColor) opacity-50 group-hover:opacity-50 bg-{{ $cardOverlayColor }} @else opacity-0 group-hover:opacity-50 bg-primary @endif z-10 transition-opacity duration-300 ease-in-out"></div>
@@ -44,7 +44,7 @@
                     @if($linkEnabled)
                     <a href="{{ $pageUrl }}" aria-label="Ga naar {{ $pageTitle }} pagina"
                        class="card-overlay absolute left-0 top-0 w-full h-full">
-                        <span class="sr-only">Ga naar {{ !empty($customPageTitle) ? $customPageTitle : $pageTitle }} pagina</span>
+                        <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), !empty($customPageTitle) ? $customPageTitle : $pageTitle) }}</span>
                     </a>
                     @else
                     <div class="card-overlay absolute left-0 top-0 w-full h-full"></div>
@@ -53,7 +53,7 @@
                         @if($linkEnabled)
                         <a class="page-icon" href="{{ $pageUrl }}" aria-label="Ga naar {{ $pageTitle }} pagina">
                             <i class="text-{{ $cardIconColor }} relative z-20 text-[200px] fa-{{ $pageIcon['style'] }} fa-{{ $pageIcon['id'] }} group-hover:scale-110 group-hover:text-primary transition-all duration-300 ease-in-out"></i>
-                            <span class="sr-only">Ga naar {{ !empty($customPageTitle) ? $customPageTitle : $pageTitle }} pagina</span>
+                            <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), !empty($customPageTitle) ? $customPageTitle : $pageTitle) }}</span>
                         </a>
                         @else
                         <div class="page-icon">
@@ -65,7 +65,7 @@
                     @if($linkEnabled)
                     <a href="{{ $pageUrl }}" aria-label="Ga naar {{ $pageTitle }} pagina"
                        class="card-overlay absolute left-0 w-full h-full @if ($cardOverlayColor) opacity-50 group-hover:opacity-50 bg-{{ $cardOverlayColor }} @else opacity-0 group-hover:opacity-50 bg-primary @endif z-10 transition-opacity duration-300 ease-in-out">
-                        <span class="sr-only">Ga naar {{ !empty($customPageTitle) ? $customPageTitle : $pageTitle }} pagina</span>
+                        <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), !empty($customPageTitle) ? $customPageTitle : $pageTitle) }}</span>
                     </a>
                     @else
                     <div class="card-overlay absolute left-0 w-full h-full @if ($cardOverlayColor) opacity-50 group-hover:opacity-50 bg-{{ $cardOverlayColor }} @else opacity-0 group-hover:opacity-50 bg-primary @endif z-10 transition-opacity duration-300 ease-in-out"></div>

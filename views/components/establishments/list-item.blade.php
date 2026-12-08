@@ -122,7 +122,7 @@
                             <a class="route-link group/link flex items-center gap-2 w-fit"
                                href="{{ $establishmentAddressDto->getGoogleMapsUrl() }}"
                                target="_blank" rel="noopener"
-                               title="Routebeschrijving">
+                               title="{{ __('Routebeschrijving', 'themosis') }}">
                                 <i class="fa-solid fa-route text-primary"></i>
                                 <span class="align-middle group-hover/link:text-primary group-hover/link:underline">Route</span>
                             </a>

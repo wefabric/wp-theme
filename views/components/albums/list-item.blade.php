@@ -14,7 +14,7 @@
         <div class="custom-height max-h-[360px] overflow-hidden w-full relative rounded-{{ $borderRadius }}">
             <a href="{{ $albumUrl }}" aria-label="Ga naar {{ $albumTitle }} pagina"
                class="card-overlay absolute w-full h-full bg-primary z-10 opacity-0 group-hover:opacity-50 transition-opacity duration-300 ease-in-out">
-                <span class="sr-only">Ga naar {{ $albumTitle }} pagina</span>
+                <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), $albumTitle) }}</span>
             </a>
             @include('components.image', [
                  'image_id' => $albumCover,

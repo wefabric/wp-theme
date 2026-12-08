@@ -27,7 +27,7 @@
                 @else
                     <a href="{{ $projectUrl }}" aria-label="Ga naar {{ $projectTitle }} pagina"
                        class="card-overlay absolute w-full h-full bg-primary z-10 opacity-0 group-hover:opacity-50 transition-opacity duration-300 ease-in-out">
-                        <span class="sr-only">Ga naar {{ $projectTitle }} pagina</span>
+                        <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), $projectTitle) }}</span>
                     </a>
                 @endif
                 @if (!empty($visibleElements) && in_array('category', $visibleElements))
@@ -62,7 +62,7 @@
                                            'img_class' => 'aspect-square w-full h-full object-cover object-center transform ease-in-out duration-300 group-hover:scale-110',
                                            'alt' => $projectTitle,
                                         ])
-                                        <span class="sr-only">Ga naar {{ $projectTitle }} pagina</span>
+                                        <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), $projectTitle) }}</span>
                                     </a>
                                 </div>
                             @endforeach
