@@ -284,7 +284,7 @@
             "name": "employee_custom_image",
             "aria-label": "",
             "type": "image",
-            "instructions": "Overschrijft de foto van de werknemer wanneer hier een afbeelding is geüpload.",
+            "instructions": "Optioneel. Standaard wordt de 'Foto zonder achtergrond (CTA)' van de werknemer gebruikt (of anders de gewone afbeelding). Upload hier alleen een foto als je die voor deze pagina wilt overschrijven.",
             "required": 0,
             "conditional_logic": [
                 [
@@ -1899,5 +1899,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1736871241
+    "modified": 1796738373
 }
