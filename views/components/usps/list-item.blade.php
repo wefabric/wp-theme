@@ -11,7 +11,7 @@
 <div class="USP-item h-full usp-{{ $uspBlock->uspLayout }} @if ($uspBlock->flyinEffect) usp-hidden @endif @if($uspBlock->uspBackgroundColor) bg-{{ $uspBlock->uspBackgroundColor }} p-4 lg:p-8 @endif">
 
     @if ($uspUrl)
-        <a href="{{ $uspUrl }}" class="usp-url" aria-label="Ga naar {{ $usp->title }} pagina">
+        <a href="{{ $uspUrl }}" class="usp-url" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $usp->title) }}">
     @endif
 
     <div class="item-styling h-full @if($uspBlock->uspLayout == 'horizontal') flex flex-row gap-x-6 items-center text-left justify-start @elseif($uspBlock->uspLayout == 'vertical') flex flex-col gap-y-4 text-center @endif">

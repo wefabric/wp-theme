@@ -316,7 +316,7 @@
         <div class="cooperatie-text mb-2">{!! $text !!}</div>
         @if ($link)
         @include('components.buttons.default', [
-            'text'   => 'Lees meer',
+            'text'   => __('Lees meer', 'themosis'),
             'href'   => $link,
             'alt'    => 'Lees meer over ' . $title . ' cooperatie',
             'colors' => 'btn-primary btn-outline',

@@ -8,7 +8,7 @@
         @endif
 
         @if($linkEnabled)
-        <a href="{{ $pageUrl }}" aria-label="Ga naar {{ $pageTitle }} pagina"
+        <a href="{{ $pageUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $pageTitle) }}"
            class="card-overlay left-0 top-0 absolute h-full w-full @if ($cardOverlayColor) opacity-50 group-hover:opacity-50 bg-{{ $cardOverlayColor }} @else opacity-0 group-hover:opacity-50 bg-primary @endif z-10 transition-opacity duration-300 ease-in-out rounded-{{ $borderRadius }}">
             <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), !empty($customPageTitle) ? $customPageTitle : $pageTitle) }}</span>
         </a>
@@ -39,7 +39,7 @@
         <div class="content-wrapper w-full flex flex-col items-center gap-y-4">
             @if ($pageIcon)
                 @if($linkEnabled)
-                <a class="page-icon" href="{{ $pageUrl }}" aria-label="Ga naar {{ $pageTitle }} pagina">
+                <a class="page-icon" href="{{ $pageUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $pageTitle) }}">
                     <i class="text-{{ $cardIconColor }} page-icon relative z-20 text-[32px] md:text-[40px] fa-{{ $pageIcon['style'] }} fa-{{ $pageIcon['id'] }} group-hover:scale-110 group-hover:text-white transition-all duration-300 ease-in-out"></i>
                     <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), !empty($customPageTitle) ? $customPageTitle : $pageTitle) }}</span>
                 </a>
@@ -63,7 +63,7 @@
 
             @if (is_array($visibleElements) && !empty($visibleElements) && in_array('title_text', $visibleElements) && $pageTitle)
                 @if($linkEnabled)
-                <a href="{{ $pageUrl }} " aria-label="Ga naar {{ $pageTitle }} pagina"
+                <a href="{{ $pageUrl }} " aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $pageTitle) }}"
                    class="page-title h4 text-{{ $cardTitleColor }} relative z-20 font-bold group-hover:text-white transition-all duration-300 ease-in-out">
                     {!! !empty($customPageTitle) ? $customPageTitle : $pageTitle !!}
                 </a>

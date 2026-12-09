@@ -13,7 +13,7 @@
     <div class="h-full flex flex-col items-center {{ $hoverEffectClass }} duration-300 ease-in-out">
         @if ($dienstThumbnailId)
             <div class="image-container max-h-[360px] overflow-hidden w-full relative rounded-{{ $borderRadius }}">
-                <a href="{{ $dienstUrl }}" aria-label="Ga naar {{ $dienstTitle }} pagina"
+                <a href="{{ $dienstUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $dienstTitle) }}"
                    class="card-overlay absolute w-full h-full bg-primary z-10 opacity-0 group-hover:opacity-50 transition-opacity duration-300 ease-in-out">
                     <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), $dienstTitle) }}</span>
                 </a>
@@ -47,7 +47,7 @@
         @endif
         <div class="dienst-content flex flex-col w-full grow mt-5">
 
-            <a href="{{ $dienstUrl }}" aria-label="Ga naar {{ $dienstTitle }} pagina" class="dienst-title-text font-bold text-{{ $dienstTitleColor }} text-lg group-hover:text-primary">{!! $dienstTitle !!}</a>
+            <a href="{{ $dienstUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $dienstTitle) }}" class="dienst-title-text font-bold text-{{ $dienstTitleColor }} text-lg group-hover:text-primary">{!! $dienstTitle !!}</a>
 
             @if (!empty($visibleElements) && in_array('overview_text', $visibleElements) && !empty($dienstSummary))
                 <div class="dienst-data mt-4 text-{{ $dienstTextColor }}">

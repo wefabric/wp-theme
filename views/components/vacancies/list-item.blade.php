@@ -20,7 +20,7 @@
     <div class="custom-styling h-full flex flex-col items-center {{ $hoverEffectClass }} duration-300 ease-in-out">
         @if ($vacancyThumbnailID)
             <div class="image-container max-h-[360px] overflow-hidden w-full relative rounded-{{ $borderRadius }}">
-                <a href="{{ $vacancyUrl }}" aria-label="Ga naar {{ $vacancyTitle }} pagina"
+                <a href="{{ $vacancyUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $vacancyTitle) }}"
                    class="card-overlay absolute w-full h-full bg-primary z-10 opacity-0 group-hover:opacity-50 transition-opacity duration-300 ease-in-out">
                     <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), $vacancyTitle) }}</span>
                 </a>
@@ -54,7 +54,7 @@
         @endif
         <div class="vacature-content flex flex-col w-full grow mt-5">
 
-            <a href="{{ $vacancyUrl }}" aria-label="Ga naar {{ $vacancyTitle }} pagina" class="vacancy-title-text font-bold text-{{ $vacancyTitleColor }} text-lg group-hover:text-primary">{!! $vacancyTitle !!}</a>
+            <a href="{{ $vacancyUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $vacancyTitle) }}" class="vacancy-title-text font-bold text-{{ $vacancyTitleColor }} text-lg group-hover:text-primary">{!! $vacancyTitle !!}</a>
 
             <div class="vacancy-data mt-4 text-{{ $vacancyTextColor }}">
 

@@ -15,7 +15,7 @@
             @endphp
             <a class="group footer-social social-{{ strtolower($social['name']) }} hover:text-{{ $title_color }}"
                href="{{ $socialUrl }}" title="{{ sprintf(__('%s pagina', 'themosis'), $social['name']) }}" target="{{ $socialTarget }}"
-               aria-label="Ga naar {{ $social['name'] }}">
+               aria-label="{{ sprintf(__('Ga naar %s', 'themosis'), $social['name']) }}">
                 <i class="{{ $social['icon'] }} text-xl hover:text-{{ $title_color }} transition-all group-hover:scale-110"></i>
                 <span class="screen-reader-only">{{ $social['name'] }}</span>
             </a>

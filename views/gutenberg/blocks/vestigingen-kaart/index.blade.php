@@ -237,7 +237,7 @@
                     </div>
 
                     <div class="kaart-popup hidden absolute z-20" data-kaart-popup>
-                        <button type="button" class="kaart-popup-close" data-kaart-popup-close aria-label="Sluiten">&times;</button>
+                        <button type="button" class="kaart-popup-close" data-kaart-popup-close aria-label="{{ __('Sluiten', 'themosis') }}">&times;</button>
                         <div class="kaart-popup-content" data-kaart-popup-content></div>
                     </div>
                 </div>

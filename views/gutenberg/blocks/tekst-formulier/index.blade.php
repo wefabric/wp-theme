@@ -158,7 +158,7 @@
                         @if ($phoneText)
                             <a class="phone-link group flex items-center gap-2 w-fit"
                                href="{{ $phoneHref }}"
-                               title="Telefoonnummer">
+                               title="{{ __('Telefoonnummer', 'themosis') }}">
                                 <i class="fa-solid fa-phone text-primary"></i>
                                 <span class="align-middle group-hover:text-primary group-hover:underline">{{ $phoneText }}</span>
                             </a>

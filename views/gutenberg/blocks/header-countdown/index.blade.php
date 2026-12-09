@@ -197,7 +197,7 @@
                             @if(in_array('hours', $countdownDisplay))
                                 <div class="time-section flex flex-col items-center px-4">
                                     <span id="hours" class="time-value font-bold">0</span>
-                                    <span class="time-text">Uren</span>
+                                    <span class="time-text">{{ __('Uren', 'themosis') }}</span>
                                 </div>
                             @endif
                             @if(in_array('minutes', $countdownDisplay))

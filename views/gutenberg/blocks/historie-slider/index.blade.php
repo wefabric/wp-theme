@@ -188,10 +188,10 @@
                 </div>
                 @if (count($items) > 1 && $showNavigation)
                     <div class="historie-slider-nav flex shrink-0 gap-2">
-                        <button type="button" class="historie-slider-prev" aria-label="Vorige">
+                        <button type="button" class="historie-slider-prev" aria-label="{{ __('Vorige', 'themosis') }}">
                             <svg width="10" height="16" viewBox="0 0 10 16" fill="none" aria-hidden="true"><path d="M8.5 1.5 2 8l6.5 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </button>
-                        <button type="button" class="historie-slider-next" aria-label="Volgende">
+                        <button type="button" class="historie-slider-next" aria-label="{{ __('Volgende', 'themosis') }}">
                             <svg width="10" height="16" viewBox="0 0 10 16" fill="none" aria-hidden="true"><path d="M1.5 1.5 8 8l-6.5 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </button>
                     </div>

@@ -58,7 +58,7 @@
     <div class="h-full flex flex-col items-center {{ $hoverEffectClass }} duration-300 ease-in-out">
         @if ($eventThumbnailId)
             <div class="image-container max-h-[360px] overflow-hidden w-full relative rounded-{{ $borderRadius }}">
-                <a href="{{ $eventUrl }}" aria-label="Ga naar {{ $eventTitle }} pagina"
+                <a href="{{ $eventUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $eventTitle) }}"
                    class="absolute w-full h-full bg-primary z-10 opacity-0 group-hover:opacity-50 transition-opacity duration-300 ease-in-out">
                     <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), $eventTitle) }}</span>
                 </a>
@@ -92,7 +92,7 @@
         @endif
         <div class="event-content flex flex-col w-full grow mt-5">
 
-            <a href="{{ $eventUrl }}" aria-label="Ga naar {{ $eventTitle }} pagina" class="event-title-text font-bold text-{{ $eventTitleColor }} text-lg group-hover:text-primary">{!! $eventTitle !!}</a>
+            <a href="{{ $eventUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $eventTitle) }}" class="event-title-text font-bold text-{{ $eventTitleColor }} text-lg group-hover:text-primary">{!! $eventTitle !!}</a>
 
             <div class="event-data mt-4 text-{{ $eventTextColor }}">
 

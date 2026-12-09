@@ -28,7 +28,7 @@
 		<div class="flex flex-row">
 			@include('components.buttons.default', [
 				'href' => '#',
-				'text' => 'Meer info',
+				'text' => __('Meer info', 'themosis'),
 				'colors' => 'btn-black text-white'
 			])
 

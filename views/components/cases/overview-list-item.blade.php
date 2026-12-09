@@ -43,7 +43,7 @@
                     @if ($hasMultipleCaseImages)
                         <div class="card-overlay absolute w-full h-full bg-primary z-10 opacity-0 group-hover:opacity-50 transition-opacity duration-300 ease-in-out pointer-events-none"></div>
                     @else
-                        <a href="{{ $caseUrl }}" aria-label="Ga naar {{ $caseTitle }} pagina" class="card-overlay absolute w-full h-full bg-primary z-10 opacity-0 group-hover:opacity-50 transition-opacity duration-300 ease-in-out">
+                        <a href="{{ $caseUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $caseTitle) }}" class="card-overlay absolute w-full h-full bg-primary z-10 opacity-0 group-hover:opacity-50 transition-opacity duration-300 ease-in-out">
                             <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), $caseTitle) }}</span>
                         </a>
                     @endif
@@ -65,7 +65,7 @@
                             <div class="swiper-wrapper h-full">
                                 @foreach ($caseImageIds as $caseImageId)
                                     <div class="swiper-slide h-full">
-                                        <a href="{{ $caseUrl }}" aria-label="Ga naar {{ $caseTitle }} pagina" class="block h-full w-full overflow-hidden">
+                                        <a href="{{ $caseUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $caseTitle) }}" class="block h-full w-full overflow-hidden">
                                             @include('components.image', [
                                                 'image_id' => $caseImageId,
                                                 'size' => 'full',
@@ -108,7 +108,7 @@
             @endif
 
             <div class="card-content relative flex flex-col grow gap-y-3 p-6 bg-{{ $caseBackgroundColor }}">
-                <a href="{{ $caseUrl }}" aria-label="Ga naar {{ $caseTitle }} pagina" class="page-title text-{{ $caseTextColor }} h3 font-bold">
+                <a href="{{ $caseUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $caseTitle) }}" class="page-title text-{{ $caseTextColor }} h3 font-bold">
                     {!! $caseTitle !!}
                 </a>
 
@@ -184,14 +184,14 @@
                     @endforeach
                 </div>
             @endif
-            <a href="{{ $caseUrl }}" aria-label="Ga naar {{ $caseTitle }} pagina" class="card-overlay absolute bottom-0 w-full opacity-80 transition-all duration-300 ease-in-out group-hover:h-full h-3/5 sm:h-1/2 lg:h-2/5 bg-primary rounded-b-{{ $borderRadius }} group-hover:rounded-t-{{ $borderRadius }}">
+            <a href="{{ $caseUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $caseTitle) }}" class="card-overlay absolute bottom-0 w-full opacity-80 transition-all duration-300 ease-in-out group-hover:h-full h-3/5 sm:h-1/2 lg:h-2/5 bg-primary rounded-b-{{ $borderRadius }} group-hover:rounded-t-{{ $borderRadius }}">
                 <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), $caseTitle) }}</span>
             </a>
             @if($showOverviewText && $caseExcerpt)
-                <a href="{{ $caseUrl }} " aria-label="Ga naar {{ $caseTitle }} pagina" class="hidden lg:block text-{{ $caseTextColor }} absolute z-20 -translate-x-1/2 -translate-y-full left-1/2 top-1/2 opacity-0 group-hover:opacity-100 h5 transition-all duration-300 ease-in-out">{{ $caseExcerpt }}</a>
+                <a href="{{ $caseUrl }} " aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $caseTitle) }}" class="hidden lg:block text-{{ $caseTextColor }} absolute z-20 -translate-x-1/2 -translate-y-full left-1/2 top-1/2 opacity-0 group-hover:opacity-100 h5 transition-all duration-300 ease-in-out">{{ $caseExcerpt }}</a>
             @endif
 
-            <a href="{{ $caseUrl }} " aria-label="Ga naar {{ $caseTitle }} pagina"
+            <a href="{{ $caseUrl }} " aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $caseTitle) }}"
                class="text-{{ $caseTextColor }} page-title text-{{ $caseTextColor }} relative z-20 h3 font-bold group-hover:text-white transition-all duration-300 ease-in-out">
                 {!! $caseTitle !!}
             </a>

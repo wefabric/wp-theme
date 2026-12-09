@@ -25,7 +25,7 @@
                 @if ($hasMultipleProjectImages)
                     <div class="card-overlay absolute w-full h-full bg-primary z-10 opacity-0 group-hover:opacity-50 transition-opacity duration-300 ease-in-out pointer-events-none"></div>
                 @else
-                    <a href="{{ $projectUrl }}" aria-label="Ga naar {{ $projectTitle }} pagina"
+                    <a href="{{ $projectUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $projectTitle) }}"
                        class="card-overlay absolute w-full h-full bg-primary z-10 opacity-0 group-hover:opacity-50 transition-opacity duration-300 ease-in-out">
                         <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), $projectTitle) }}</span>
                     </a>
@@ -54,7 +54,7 @@
                         <div class="swiper-wrapper h-full">
                             @foreach ($projectImageIds as $projectImageId)
                                 <div class="swiper-slide h-full">
-                                    <a href="{{ $projectUrl }}" aria-label="Ga naar {{ $projectTitle }} pagina" class="block h-full w-full overflow-hidden">
+                                    <a href="{{ $projectUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $projectTitle) }}" class="block h-full w-full overflow-hidden">
                                         @include('components.image', [
                                            'image_id' => $projectImageId,
                                            'size' => 'full',
@@ -98,7 +98,7 @@
         @endif
         <div class="project-content flex flex-col w-full grow mt-5">
 
-            <a href="{{ $projectUrl }}" aria-label="Ga naar {{ $projectTitle }} pagina" class="project-title-text font-bold text-{{ $projectTitleColor }} text-lg group-hover:text-primary">{!! $projectTitle !!}</a>
+            <a href="{{ $projectUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $projectTitle) }}" class="project-title-text font-bold text-{{ $projectTitleColor }} text-lg group-hover:text-primary">{!! $projectTitle !!}</a>
 
             <div class="project-data text-{{ $projectTextColor }}">
 

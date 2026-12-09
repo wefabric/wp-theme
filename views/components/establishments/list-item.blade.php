@@ -93,7 +93,7 @@
                         @if (in_array('phone', $visibleElements) && $establishmentPhone)
                             <a class="phone-link group/link flex items-center gap-2 w-fit"
                                href="{{ $establishmentPhone->uri() }}"
-                               title="Telefoonnummer">
+                               title="{{ __('Telefoonnummer', 'themosis') }}">
                                 <i class="fa-solid fa-phone text-primary"></i>
                                 <span class="align-middle group-hover/link:text-primary group-hover/link:underline">{{ get_bloginfo('language') === 'nl-NL' ? $establishmentPhone->national() : $establishmentPhone->international() }}</span>
                             </a>
@@ -102,7 +102,7 @@
                         @if (in_array('email', $visibleElements) && $establishmentEmail)
                             <a class="email-link group/link flex items-center gap-2 w-fit"
                                href="mailto:{{ $establishmentEmail }}"
-                               title="E-mailadres">
+                               title="{{ __('E-mailadres', 'themosis') }}">
                                 <i class="fa-solid fa-envelope text-primary"></i>
                                 <span class="align-middle group-hover/link:text-primary group-hover/link:underline">{{ $establishmentEmail }}</span>
                             </a>
@@ -132,12 +132,12 @@
 
                 @if (in_array('opening_hours', (array) $visibleElements) && !empty($establishmentOpeningHours))
                     <div class="establishment-opening-hours mt-4">
-                        <p class="establishment-opening-hours-title">Openingstijden</p>
+                        <p class="establishment-opening-hours-title">{{ __('Openingstijden', 'themosis') }}</p>
                         @foreach ($establishmentOpeningHours as $day)
                             <div class="establishment-opening-hours-row flex flex-wrap gap-x-2">
                                 <span class="day">{{ $day['day'] ?? '' }}:</span>
                                 @if (!empty($day['closed']))
-                                    <span class="hours">gesloten</span>
+                                    <span class="hours">{{ __('gesloten', 'themosis') }}</span>
                                 @else
                                     <span class="hours">
                                         {{ $day['opening_hour'] ?? '' }} – {{ $day['closing_hour'] ?? '' }} uur

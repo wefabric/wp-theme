@@ -14,7 +14,7 @@
     <div class="h-full flex flex-col items-center group-hover:-translate-y-4 duration-300 ease-in-out">
         @if ($storyThumbnailID)
             <div class="image-container max-h-[360px] overflow-hidden w-full relative rounded-{{ $borderRadius }}">
-                <a href="{{ $storyUrl }}" aria-label="Ga naar {{ $storyTitle }} pagina"
+                <a href="{{ $storyUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $storyTitle) }}"
                    class="absolute w-full h-full bg-primary z-10 opacity-0 group-hover:opacity-50 transition-opacity duration-300 ease-in-out">
                     <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), $storyTitle) }}</span>
                 </a>
@@ -48,7 +48,7 @@
 
                         @endif
                     @endif
-                    <a href="{{ $storyUrl }}" aria-label="Ga naar {{ $storyTitle }} pagina" class="story-title-text font-bold text-{{ $storyTitleColor }} text-lg group-hover:text-primary">{!! $storyTitle !!}</a>
+                    <a href="{{ $storyUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $storyTitle) }}" class="story-title-text font-bold text-{{ $storyTitleColor }} text-lg group-hover:text-primary">{!! $storyTitle !!}</a>
                 </div>
 
             </div>

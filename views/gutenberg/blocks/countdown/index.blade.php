@@ -166,7 +166,7 @@
                 @php
                     $countdownUnits = [];
                     if(in_array('days',    $countdownDisplay)) $countdownUnits[] = ['id'=>'days',    'label'=>'Dagen'];
-                    if(in_array('hours',   $countdownDisplay)) $countdownUnits[] = ['id'=>'hours',   'label'=>'Uren'];
+                    if(in_array('hours',   $countdownDisplay)) $countdownUnits[] = ['id'=>'hours',   'label'=>__('Uren', 'themosis')];
                     if(in_array('minutes', $countdownDisplay)) $countdownUnits[] = ['id'=>'minutes', 'label'=>'Minuten'];
                     if(in_array('seconds', $countdownDisplay)) $countdownUnits[] = ['id'=>'seconds', 'label'=>'Seconden'];
                 @endphp

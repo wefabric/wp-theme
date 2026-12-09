@@ -83,7 +83,7 @@
 
             @if ($sharePlatforms)
                 <div class="share-wrapper group relative z-50 w-fit">
-                    <div class="share-button flex items-center gap-x-2 cursor-pointer"><i class="fas fa-share-alt"></i>Delen</div>
+                    <div class="share-button flex items-center gap-x-2 cursor-pointer"><i class="fas fa-share-alt"></i>{{ __('Delen', 'themosis') }}</div>
                     <div class="submenu hidden group-hover:flex flex-col absolute bg-background-color w-fit z-50">
                         @if (in_array('facebook', $sharePlatforms))
                             <div class="share-social facebook px-4 py-2">

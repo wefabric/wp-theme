@@ -1,7 +1,7 @@
 <form action="{{ $ZohoSubscribeUrl }}" method="post" id="zoho-embedded-subscribe-form" name="zoho-embedded-subscribe-form" class="zoho-form validate" target="_blank" enctype="multipart/form-data" accept-charset="UTF-8" novalidate>
     <div id="zoho_embed_signup_scroll"></div>
     <div class="form-layout flex">
-        <input type="email" maxlength="255" name="Email" value="" fieldtype="9" placeholder="E-mailadres" class="required email bg-white rounded-l-lg" id="mce-EMAIL">
+        <input type="email" maxlength="255" name="Email" value="" fieldtype="9" placeholder="{{ __('E-mailadres', 'themosis') }}" class="required email bg-white rounded-l-lg" id="mce-EMAIL">
         <div id="mce-responses" class="clear">
             <div class="response" id="mce-error-response" style="display:none"></div>
             <div class="response" id="mce-success-response" style="display:none"></div>
@@ -12,7 +12,7 @@
         <div class="flex align-center">
             <button type="submit" class="zoho-submit h-full w-10 btn-white text-primary hover:text-white text-center text-sm rounded-r-lg">
                 <i class="fa-solid fa-paper-plane "></i>
-                <span class="screen-reader-only">Aanmelden</span>
+                <span class="screen-reader-only">{{ __('Aanmelden', 'themosis') }}</span>
             </button>
             <input type="submit" value="" name="subscribe" id="mc-embedded-subscribe" aria-label="Submit button">
         </div>

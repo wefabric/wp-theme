@@ -21,7 +21,7 @@
     <div class="country-wrapper relative h-full flex flex-col group-hover:-translate-y-4 duration-300 ease-in-out">
         @if ($countryThumbnailId)
             <div class="country-image max-h-[360px] overflow-hidden w-full relative rounded-{{ $borderRadius }}">
-                <a href="{{ $countryUrl }}" aria-label="Ga naar {{ $countryTitle }} pagina"
+                <a href="{{ $countryUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $countryTitle) }}"
                    class="absolute w-full h-full bg-primary z-10 opacity-0 group-hover:opacity-50 transition-opacity duration-300 ease-in-out">
                     <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), $countryTitle) }}</span>
                 </a>
@@ -53,7 +53,7 @@
         @endif
         <div class="country-data flex flex-col w-full grow mt-5">
 
-            <a href="{{ $countryUrl }}" aria-label="Ga naar {{ $countryTitle }} pagina"
+            <a href="{{ $countryUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $countryTitle) }}"
                class="country-title text-{{ $countryTitleColor }} font-bold text-lg group-hover:text-primary">{!! $countryTitle !!}</a>
 
             <div class="country-info">

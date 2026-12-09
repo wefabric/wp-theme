@@ -8,7 +8,7 @@
 	@endphp
 	<div id="mc_embed_signup_scroll"></div>
 	<div class="form-layout flex">
-		<input type="email" value="" placeholder="E-mailadres" name="EMAIL" class="required email bg-white rounded-l-lg" id="mce-EMAIL">
+		<input type="email" value="" placeholder="{{ __('E-mailadres', 'themosis') }}" name="EMAIL" class="required email bg-white rounded-l-lg" id="mce-EMAIL">
 		<div id="mce-responses" class="clear">
 			<div class="response" id="mce-error-response" style="display:none"></div>
 			<div class="response" id="mce-success-response" style="display:none"></div>
@@ -20,7 +20,7 @@
 		<div class="flex align-center">
 			<button type="submit" class="mailchimp-submit h-full w-10 btn-white text-primary hover:text-white text-center text-sm rounded-r-lg">
 				<i class="fa-solid fa-paper-plane "></i>
-				<span class="screen-reader-only">Aanmelden</span>
+				<span class="screen-reader-only">{{ __('Aanmelden', 'themosis') }}</span>
 			</button>
 {{--			<input type="submit" value="" name="subscribe" id="mc-embedded-subscribe" aria-label="Submit button">--}}
 		</div>

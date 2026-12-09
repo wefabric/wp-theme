@@ -43,7 +43,7 @@
     <div class="werknemer-card relative h-full flex flex-col items-center {{ $hoverEffectClass }} duration-300 ease-in-out">
         <div class="custom-height @if ($contactInfoDisplay == 'under_image') overflow-hidden @endif relative max-h-[360px] w-full rounded-{{ $borderRadius }}">
             @if ($linkUrl)
-                <a href="{{ $linkUrl }}" aria-label="Ga naar {{ $fullName }} pagina"
+                <a href="{{ $linkUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $fullName) }}"
                    class="card-overlay overlay left-0 top-0 absolute w-full h-full bg-primary z-10 opacity-0 group-hover:opacity-50 transition-opacity duration-300 ease-in-out">
                     <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), $fullName) }}</span>
                 </a>
@@ -132,7 +132,7 @@
         <div class="contact-info w-full mt-5 flex flex-col flex-grow">
             @if (!empty($visibleElements) && in_array('name', $visibleElements))
                 @if ($linkUrl)
-                    <a href="{{ $linkUrl }}" aria-label="Ga naar {{ $fullName }} pagina"
+                    <a href="{{ $linkUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $fullName) }}"
                        class="w-fit name-text font-bold text-lg text-{{ $employeeTitleColor }}">{{ $firstName }} {{ $lastName }}</a>
                 @else
                     <div class="name-text font-bold text-lg text-{{ $employeeTitleColor }}">{{ $firstName }} {{ $lastName }}</div>
@@ -146,7 +146,7 @@
                     @foreach ($socials as $social)
                         <a class="text-{{ $employeeTextColor }} text-2xl transform ease-in-out duration-300 hover:scale-110 hover:text-primary"
                            href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer"
-                           aria-label="Ga naar {{ !empty($social['name']) ? $social['name'] . ' pagina' : 'social media pagina' }}">
+                           aria-label="{{ sprintf(__('Ga naar %s', 'themosis'), !empty($social['name']) ? $social['name'] . ' pagina' : 'social media pagina') }}">
                             {!! $social['icon'] !!}
                         </a>
                     @endforeach

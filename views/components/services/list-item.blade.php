@@ -19,7 +19,7 @@
     <div class="service-wrapper relative h-full flex flex-col group-hover:-translate-y-4 duration-300 ease-in-out">
         @if ($serviceThumbnailId)
             <div class="service-image max-h-[360px] overflow-hidden w-full relative rounded-{{ $borderRadius }}">
-                <a href="{{ $serviceUrl }}" aria-label="Ga naar {{ $serviceTitle }} pagina"
+                <a href="{{ $serviceUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $serviceTitle) }}"
                    class="absolute w-full h-full bg-primary z-10 opacity-0 group-hover:opacity-50 transition-opacity duration-300 ease-in-out">
                     <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), $serviceTitle) }}</span>
                 </a>
@@ -51,7 +51,7 @@
         @endif
         <div class="service-data flex flex-col w-full grow mt-5">
 
-            <a href="{{ $serviceUrl }}" aria-label="Ga naar {{ $serviceTitle }} pagina"
+            <a href="{{ $serviceUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $serviceTitle) }}"
                class="service-title text-{{ $serviceTitleColor }} font-bold text-lg group-hover:text-primary">{!! $serviceTitle !!}</a>
 
             <div class="service-info">

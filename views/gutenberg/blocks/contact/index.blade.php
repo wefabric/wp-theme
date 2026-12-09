@@ -237,7 +237,7 @@
                                                 @if (!empty($visibleElements) && in_array('establishment_phone', $visibleElements) && $phone)
                                                     <a class="phone-link group flex items-center gap-2 w-fit"
                                                        href="{{ $phone->uri() }}"
-                                                       title="Telefoonnummer">
+                                                       title="{{ __('Telefoonnummer', 'themosis') }}">
                                                         <i class="fa-solid fa-phone text-primary"></i>
                                                         <span class="align-middle group-hover:text-primary group-hover:underline">{{ get_bloginfo("language") === 'nl-NL' ? $phone->national() : $phone->international() }}</span>
                                                     </a>
@@ -270,14 +270,14 @@
                                     {{-- Openingstijden --}}
                                     @if (!empty($visibleElements) && in_array('establishment_opening_hours', $visibleElements) && $establishment->openingHours()->isNotEmpty())
                                         <div class="opening-hours-section">
-                                            <div class="opening-hours-text font-bold mb-2">Openingstijden</div>
+                                            <div class="opening-hours-text font-bold mb-2">{{ __('Openingstijden', 'themosis') }}</div>
                                             <div class="flex flex-col">
                                                 @foreach ($establishment->openingHours() as $openingHour)
 
                                                     <div class="day-item flex items-center sm:gap-x-12 justify-between sm:justify-start">
                                                         <span class="day-text w-fit sm:w-[120px]">{{ $openingHour->day }}</span>
                                                         @if ($openingHour->isClosed())
-                                                            <span>Gesloten</span>
+                                                            <span>{{ __('Gesloten', 'themosis') }}</span>
                                                         @else
                                                             <span class="time-text"> {{ $openingHour->openingHour }} uur - {{  $openingHour->closingHour }} uur
                                                                 @if (!empty($openingHour->openingHour2) && !empty($openingHour->closingHour2))

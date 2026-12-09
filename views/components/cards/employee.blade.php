@@ -38,7 +38,7 @@
             <div class="mb-3 flex items-center gap-2 group">
                 @include('components.buttons.icon', [
                     'href' => $fields['phonenumber']->uri(),
-                    'alt' => 'Telefoonnummer',
+                    'alt' => __('Telefoonnummer', 'themosis'),
                     'icon' => 'fa-solid fa-phone text-sm align-top pt-1.5',
                     'size' => 'h-8 w-8',
                     'colors' => 'btn-black text-white ',

@@ -96,7 +96,7 @@
 					@if(in_array('establishment_phone', $establishmentElements) && $phone = $establishment->getContactPhone())
 						@include('components.link.opening', [
 							'href' => $phone->uri(),
-							'alt' => 'Telefoonnummer',
+							'alt' => __('Telefoonnummer', 'themosis'),
 							'class' => 'phone-text flex w-fit'
 						])
 						<i class="fa-solid fa-phone mr-4 text-{{ $title_color }} text-md pt-1"></i>
@@ -108,7 +108,7 @@
 					@if(in_array('establishment_mail', $establishmentElements) && $email = $establishment->getContactEmailAddress())
 						@include('components.link.opening', [
 							'href' => 'mailto:' . $email,
-							'alt' => 'E-mailadres',
+							'alt' => __('E-mailadres', 'themosis'),
 							'class' => 'email-text flex w-fit'
 						])
 						<i class="fa-solid fa-envelope text-{{ $title_color }} mr-4 text-md pt-1"></i>

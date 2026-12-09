@@ -48,7 +48,7 @@
                             @if($phone = $establishment->getContactPhone())
                                 @include('components.link.opening', [
                                     'href' => $phone->uri(), //comes with a 'tel:' already
-                                    'alt' => 'Telefoonnummer',
+                                    'alt' => __('Telefoonnummer', 'themosis'),
                                     'class' => 'phone-text flex'
                                 ])
                                 <i class="fa-solid fa-phone mr-4 text-{{ $title_color }} text-md pt-1"></i>
@@ -59,7 +59,7 @@
                             @if($email = $establishment->getContactEmailAddress())
                                 @include('components.link.opening', [
                                     'href' => 'mailto:'. $email,
-                                    'alt' => 'E-mailadres',
+                                    'alt' => __('E-mailadres', 'themosis'),
                                     'class' => 'email-text flex'
                                 ])
                                 <i class="fa-solid fa-envelope text-{{ $title_color }} mr-4 text-md pt-1"></i>

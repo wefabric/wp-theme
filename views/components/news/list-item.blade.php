@@ -23,7 +23,7 @@
     <div class="news-wrapper relative h-full flex flex-col {{ $hoverEffectClass }} duration-300 ease-in-out">
         @if ($postThumbnailId)
             <div class="news-image max-h-[360px] overflow-hidden w-full relative rounded-{{ $borderRadius }}">
-                <a href="{{ $postUrl }}" aria-label="Ga naar {{ $postTitle }} pagina"
+                <a href="{{ $postUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $postTitle) }}"
                    class="card-overlay absolute w-full h-full bg-primary z-10 opacity-0 group-hover:opacity-50 transition-opacity duration-300 ease-in-out">
                     <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), $postTitle) }}</span>
                 </a>
@@ -40,7 +40,7 @@
                                 $categoryIcon = get_field('category_icon', $category);
                                 $categoryImage = get_field('category_image', $category);
                             @endphp
-                            <a href="{{ get_category_link($category) }}" style="background-color: {{ $categoryColor }}" class="news-category @if(empty($categoryColor)) bg-primary hover:bg-primary-dark @endif text-white px-4 py-2 rounded-full flex items-center gap-x-1" aria-label="Ga naar {{ $category->name }}">
+                            <a href="{{ get_category_link($category) }}" style="background-color: {{ $categoryColor }}" class="news-category @if(empty($categoryColor)) bg-primary hover:bg-primary-dark @endif text-white px-4 py-2 rounded-full flex items-center gap-x-1" aria-label="{{ sprintf(__('Ga naar %s', 'themosis'), $category->name) }}">
                                 @if($categoryImage)
                                     <img src="{{ wp_get_attachment_image_url($categoryImage, 'thumbnail') }}" alt="{{ $category->name }}" class="w-5 h-5 object-contain">
                                 @endif
@@ -112,7 +112,7 @@
         @endif
         <div class="news-data flex flex-col w-full grow mt-5">
 
-            <a href="{{ $postUrl }}" aria-label="Ga naar {{ $postTitle }} pagina" class="news-title text-{{ $newsTitleColor }} font-bold group-hover:text-primary">{!! $postTitle !!}</a>
+            <a href="{{ $postUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $postTitle) }}" class="news-title text-{{ $newsTitleColor }} font-bold group-hover:text-primary">{!! $postTitle !!}</a>
 
             <div class="news-info">
                 @if (!empty($visibleElements) && in_array('overview_text', $visibleElements) && !empty($postSummary))

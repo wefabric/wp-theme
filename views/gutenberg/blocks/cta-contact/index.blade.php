@@ -249,7 +249,7 @@
                                 @if(in_array('establishment_phone', $establishmentElements) && ($customPhone !== '' || $contactPhone))
                                     @include('components.link.opening', [
                                         'href' => $customPhone !== '' ? 'tel:' . preg_replace('/[^\d+]/', '', $customPhone) : $contactPhone->uri(),
-                                        'alt' => 'Telefoonnummer',
+                                        'alt' => __('Telefoonnummer', 'themosis'),
                                         'class' => 'phone-text flex w-fit items-center'
                                     ])
                                     <i class="fa-solid fa-phone mr-3 text-{{ $contactIconColor }} text-md"></i>
@@ -261,7 +261,7 @@
                                 @if(in_array('establishment_mail', $establishmentElements) && $contactEmail = (!empty($block['data']['custom_email']) ? $block['data']['custom_email'] : $contactEstablishment->getContactEmailAddress()))
                                     @include('components.link.opening', [
                                         'href' => 'mailto:' . $contactEmail,
-                                        'alt' => 'E-mailadres',
+                                        'alt' => __('E-mailadres', 'themosis'),
                                         'class' => 'email-text flex w-fit items-center'
                                     ])
                                     <i class="fa-solid fa-envelope mr-3 text-{{ $contactIconColor }} text-md"></i>

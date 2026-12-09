@@ -88,7 +88,7 @@
                                 @endif
                                 @if($closeModalButton)
                                     <div class="flex items-center">
-                                        <div class="btn btn-primary btn-filled rounded-lg theme-modal-close cursor-pointer">Sluiten</div>
+                                        <div class="btn btn-primary btn-filled rounded-lg theme-modal-close cursor-pointer">{{ __('Sluiten', 'themosis') }}</div>
                                     </div>
                                 @endif
                             </div>

@@ -62,7 +62,7 @@
 
 		@if(!empty($link))
 			<div class="text-right mt-4">
-				<span class="group-hover:underline">Lees meer</span>
+				<span class="group-hover:underline">{{ __('Lees meer', 'themosis') }}</span>
 				<i class="fa-solid fa-circle-caret-right ml-2"></i>
 			</div>
 		@endif

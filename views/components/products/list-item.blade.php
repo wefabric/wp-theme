@@ -22,7 +22,7 @@
         @if ($productImage)
             <div class="product-image max-h-[360px] overflow-hidden w-full relative rounded-{{ $borderRadius }}">
                 @if($productUrl)
-                    <a href="{{ $productUrl }}" target="_blank" aria-label="Ga naar {{ $productTitle }} pagina"
+                    <a href="{{ $productUrl }}" target="_blank" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $productTitle) }}"
                    class="absolute w-full h-full bg-primary z-10 opacity-0 group-hover:opacity-50 transition-opacity duration-300 ease-in-out">
                         <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), $productTitle) }}</span>
                     </a>
@@ -58,7 +58,7 @@
         <div class="product-data flex flex-col w-full grow mt-5">
 
             @if($productUrl)
-                <a href="{{ $productUrl }}" aria-label="Ga naar {{ $productTitle }} pagina" class="product-title text-{{ $productTitleColor }} font-bold text-lg group-hover:text-primary">{!! $productTitle !!}</a>
+                <a href="{{ $productUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $productTitle) }}" class="product-title text-{{ $productTitleColor }} font-bold text-lg group-hover:text-primary">{!! $productTitle !!}</a>
             @else
                 <div class="product-title text-{{ $productTitleColor }} font-bold text-lg">{!! $productTitle !!}</div>
             @endif

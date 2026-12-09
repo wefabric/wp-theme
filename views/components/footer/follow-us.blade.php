@@ -29,7 +29,7 @@
 
 @if($showNewsletter)
 	@php
-		$title = !empty($option['newsletter_footer']['title']) ? $option['newsletter_footer']['title'] : 'Blijf op de hoogte';
+		$title = !empty($option['newsletter_footer']['title']) ? $option['newsletter_footer']['title'] : __('Blijf op de hoogte', 'themosis');
         $text = $newsletterText;
 
 		$mailChimpUrl = $option['newsletter_footer']['embed_subscribe_url'] ?? '';

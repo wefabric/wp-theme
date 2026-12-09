@@ -12,7 +12,7 @@
         <div class="image-container h-[200px] relative overflow-hidden rounded-t-{{ $borderRadius }}">
             @if ($processImage)
                 @if ($processUrl)
-                    <a href="{{ $processUrl }}" aria-label="Ga naar {{ $processTitle }} pagina" class="image-overlay absolute left-0 w-full h-full bg-white z-10 opacity-80 group-hover:opacity-0 transition-opacity duration-300 ease-in-out">
+                    <a href="{{ $processUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $processTitle) }}" class="image-overlay absolute left-0 w-full h-full bg-white z-10 opacity-80 group-hover:opacity-0 transition-opacity duration-300 ease-in-out">
                         <span class="sr-only">{{ sprintf(__('Ga naar %s pagina', 'themosis'), $processTitle) }}</span>
                     </a>
                 @else
@@ -33,7 +33,7 @@
         <div class="content-box h-full flex flex-col p-6 xl:p-8">
 
             @if ($processUrl)
-                <a href="{{ $processUrl }}" aria-label="Ga naar {{ $processTitle }} pagina"
+                <a href="{{ $processUrl }}" aria-label="{{ sprintf(__('Ga naar %s pagina', 'themosis'), $processTitle) }}"
                    class="card-title text-primary relative z-20 h3 group-hover:text-primary-dark transition-all duration-300 ease-in-out">
                     {!! $processTitle !!}
                 </a>

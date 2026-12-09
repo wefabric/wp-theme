@@ -119,12 +119,12 @@
     <div class="activity-wrapper h-full flex flex-col items-center {{ $hoverEffectClass }} duration-300 ease-in-out">
         @if ($activityThumbnailID)
             <div class="activity-image image-container max-h-[360px] overflow-hidden w-full relative rounded-{{ $borderRadius }}">
-                <a href="{{ $activityUrl }}" aria-label="Ga naar {{ $activityTitle }}"
+                <a href="{{ $activityUrl }}" aria-label="{{ sprintf(__('Ga naar %s', 'themosis'), $activityTitle) }}"
                    class="card-overlay absolute w-full h-full bg-primary z-10 opacity-0 group-hover:opacity-50 transition-opacity duration-300 ease-in-out">
                     <span class="sr-only">{{ sprintf(__('Ga naar %s', 'themosis'), $activityTitle) }}</span>
                 </a>
                 @if ($fields['activity_full'])
-                    <a href="{{ $activityUrl }}" aria-label="Ga naar {{ $activityTitle }}"
+                    <a href="{{ $activityUrl }}" aria-label="{{ sprintf(__('Ga naar %s', 'themosis'), $activityTitle) }}"
                        class="absolute w-full h-full bg-white z-10 opacity-70 transition-opacity">
                         <span class="sr-only">{{ sprintf(__('Ga naar %s', 'themosis'), $activityTitle) }}</span>
                     </a>
@@ -160,7 +160,7 @@
         @endif
         <div class="activity-content flex flex-col w-full grow mt-5">
 
-            <a href="{{ $activityUrl }}" aria-label="Ga naar {{ $activityTitle }}"
+            <a href="{{ $activityUrl }}" aria-label="{{ sprintf(__('Ga naar %s', 'themosis'), $activityTitle) }}"
                class="activity-title-text font-bold text-{{ $activityTitleColor }} text-lg group-hover:text-primary">{{ $activityTitle }}</a>
 
             <div class="activity-data text-{{ $activityTextColor }}">

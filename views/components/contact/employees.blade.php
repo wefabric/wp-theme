@@ -34,7 +34,7 @@
                         @if(!empty($fields['phonenumber']))
                             @include('components.buttons.icon', [
                                 'href' => 'tel:'. $fields['phonenumber'],
-                                'alt' => 'Telefoonnummer',
+                                'alt' => __('Telefoonnummer', 'themosis'),
                                 'icon' => 'fa-solid fa-phone text-sm align-top pt-1.5',
                                 'size' => 'h-8 w-8',
                                 'colors' => 'btn-black text-white ',

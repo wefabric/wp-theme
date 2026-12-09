@@ -131,7 +131,7 @@
                             @endforeach
                         @elseif (in_array('phone', $options['secondary_menu_show_elements']))
                             <a class="phone-link group flex items-center gap-2" href="{{ $phone->uri() }}"
-                               title="Telefoonnummer">
+                               title="{{ __('Telefoonnummer', 'themosis') }}">
                                 <i class="p-1.5 flex justify-center items-center bg-primary-light group-hover:bg-primary-dark rounded-lg fa-solid fa-phone"></i>
                                 <span class="align-middle">{{ get_bloginfo("language") === 'nl-NL' ? $phone->national() : $phone->international() }}</span>
                             </a>
@@ -140,7 +140,7 @@
                         {{-- Email --}}
                         @if (in_array('email', $options['secondary_menu_show_elements']))
                             <a class="mail-link group flex items-center gap-2 email-hidden" href="mailto:{{ $email }}"
-                               title="E-mailadres">
+                               title="{{ __('E-mailadres', 'themosis') }}">
                                 <i class="p-1.5 flex justify-center items-center bg-primary-light group-hover:bg-primary-dark rounded-lg fa-solid fa-envelope"></i>
                                 <span class="align-middle">{{ $email }}</span>
                             </a>

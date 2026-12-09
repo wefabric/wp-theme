@@ -22,7 +22,7 @@
 
         <a href="{{ $allCategoriesUrl }}"
            class="category category-link px-4 py-2 rounded-full border-2 border-primary hover:bg-primary hover:text-white {{ empty($currentCatIds) ? 'bg-primary text-white' : '' }}">
-            Alles
+            {{ __('Alles', 'themosis') }}
         </a>
 
         @foreach($categories as $category)
