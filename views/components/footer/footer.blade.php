@@ -32,12 +32,19 @@
     // Default true: uitklapbaar tenzij expliciet uitgeschakeld
     $mobileAccordion = !isset($option['footer_mobile_accordion']) || $option['footer_mobile_accordion'];
 
+    // 'Volg ons' alleen als standaardtitel tonen als er socials met een echte link zijn
+    $hasSocials = ($option['footer_show_socials'] ?? true) && collect($option['channels'] ?? [])->contains(function ($social) {
+        $link = $social['url'] ?? '';
+        $url = trim((string) (is_array($link) ? ($link['url'] ?? '') : $link));
+        return $url !== '' && $url !== '#';
+    });
+
     $defaultTitles = [
         'menu_1'      => wp_get_nav_menu_name('footer_menu_one'),
         'menu_2'      => wp_get_nav_menu_name('footer_menu_two'),
         'menu_3'      => wp_get_nav_menu_name('footer_menu_three'),
         'contact'     => __('Contactgegevens', 'wefabric'),
-        'newsletter'  => __('Volg ons', 'wefabric'),
+        'newsletter'  => $hasSocials ? __('Volg ons', 'wefabric') : '',
         'custom_text' => '',
     ];
 

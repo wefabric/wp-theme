@@ -70,7 +70,8 @@
      // Employee
      $ctaEmployee = $block['data']['employee'] ?? '';
      $employeeCustomImageId = $block['data']['employee_custom_image'] ?? '';
-     $employeeImageId = $employeeCustomImageId ?: ($ctaEmployee ? get_field('image', $ctaEmployee) : '');
+     // Volgorde: eigen foto in het blok > "Foto zonder achtergrond (CTA)" van de werknemer > gewone werknemerfoto.
+     $employeeImageId = $employeeCustomImageId ?: ($ctaEmployee ? (get_field('cta_image', $ctaEmployee) ?: get_field('image', $ctaEmployee)) : '');
      $employeeImage = $employeeImageId ? wp_get_attachment_image_url($employeeImageId, 'full') : '';
      $employeeTitle = $ctaEmployee ? get_the_title($ctaEmployee) : '';
      $employeeFunction = $ctaEmployee ? get_field('function', $ctaEmployee) : '';

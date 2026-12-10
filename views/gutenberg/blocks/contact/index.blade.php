@@ -165,9 +165,8 @@
                                     if ($phone) {
                                         $establishmentSchema['telephone'] = $phone->international();
                                     }
-                                    if ($email) {
-                                        $establishmentSchema['email'] = $email;
-                                    }
+                                    // Geen e-mail in de structured data: levert geen rich result op en zou de
+                                    // contact-obfuscatie omzeilen. Telefoon blijft, zodat het overeenkomt met het Google Business Profile.
 
                                     $openingHours = $establishment->openingHours();
                                     if ($openingHours->isNotEmpty()) {
@@ -313,6 +312,7 @@
                                        href="{{ $socialUrl }}" title="{{ $social['name'] }} pagina" target="{{ $socialTarget }}"
                                        aria-label="Ga naar {{ $social['name'] }}">
                                         <i class="{{ $social['icon'] }} text-xl transition-all group-hover:scale-110"></i>
+                                        <span class="screen-reader-only">{{ $social['name'] }}</span>
                                     </a>
                                 @endforeach
                             </div>
