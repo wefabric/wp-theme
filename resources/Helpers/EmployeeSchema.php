@@ -57,6 +57,11 @@ class EmployeeSchema
         ]));
     }
 
+    public static function personId(int $employeeId): string
+    {
+        return get_permalink($employeeId) . '#person';
+    }
+
     public static function person(int $employeeId, ?string $url = null): array
     {
         $fields = get_fields($employeeId) ?: [];
@@ -71,6 +76,7 @@ class EmployeeSchema
 
         $person = [
             '@type' => 'Person',
+            '@id' => static::hasPublicProfilePage($employeeId) ? static::personId($employeeId) : '',
             'name' => strip_tags($fullName),
             'jobTitle' => strip_tags($fields['function'] ?? ''),
             'description' => trim(strip_tags($fields['overview_text'] ?? '')),
@@ -106,6 +112,23 @@ class EmployeeSchema
         }
 
         if (!get_option('blog_public')) {
+            return false;
+        }
+
+        return static::hasPublicProfilePage($employeeId);
+    }
+
+    /**
+     * Heeft deze medewerker een eigen pagina die bezoekers en Google mogen zien?
+     * Bewust zonder blog_public, zodat links op staging hetzelfde werken als live.
+     */
+    public static function hasPublicProfilePage(int $employeeId): bool
+    {
+        if (!$employeeId || get_post_status($employeeId) !== 'publish') {
+            return false;
+        }
+
+        if (!is_post_type_viewable(get_post_type($employeeId))) {
             return false;
         }
 

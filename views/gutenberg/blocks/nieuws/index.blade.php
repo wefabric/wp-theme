@@ -159,6 +159,11 @@
         $posts = wp_list_pluck($query->posts, 'ID');
     }
 
+    // Show author
+    elseif ($displayType == 'show_author') {
+        $posts = is_singular('werknemers') ? \Theme\Helpers\Author::postIdsForEmployee((int) get_the_ID()) : [];
+    }
+
 
     // Blokinstellingen
     $blockWidth = $block['data']['block_width'] ?? 100;

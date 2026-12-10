@@ -1116,3 +1116,134 @@ add_action('wp', function () {
 
     \Theme\Helpers\EmployeeSchema::registerProfilePage((int) get_the_ID());
 });
+
+
+/**
+ * Nieuwe berichten van een Wefabric-account krijgen automatisch de standaard
+ * auteur uit de site-instellingen. Per bericht blijft de auteur aan te passen.
+ */
+add_filter('wp_insert_post_data', function (array $data, array $postarr, array $unsanitizedPostarr) {
+    if ($data['post_type'] !== 'post' || !empty($postarr['ID'])) {
+        return $data;
+    }
+
+    // Een expliciet meegegeven auteur (import, dupliceren, code) blijft staan.
+    if (!empty($unsanitizedPostarr['post_author'])) {
+        return $data;
+    }
+
+    $currentUser = wp_get_current_user();
+
+    if (!$currentUser->exists() || (int) $data['post_author'] !== $currentUser->ID) {
+        return $data;
+    }
+
+    if (!\Theme\Helpers\Author::isWefabricUser($currentUser)) {
+        return $data;
+    }
+
+    $defaultAuthorId = \Theme\Helpers\Author::defaultAuthorId();
+
+    if ($defaultAuthorId) {
+        $data['post_author'] = $defaultAuthorId;
+    }
+
+    return $data;
+}, 10, 3);
+
+
+/**
+ * De werknemerspagina is de auteurspagina: stuur het WordPress-auteursarchief
+ * door als de auteur aan een werknemer gekoppeld is. Het archief van een
+ * Wefabric-account geeft een 404, zodat de loginnaam niet zichtbaar is.
+ */
+add_action('template_redirect', function () {
+    if (!is_author()) {
+        return;
+    }
+
+    $authorId = (int) get_queried_object_id();
+
+    if (\Theme\Helpers\Author::isWefabricUserId($authorId)) {
+        global $wp_query;
+
+        $wp_query->set_404();
+        status_header(404);
+        nocache_headers();
+
+        return;
+    }
+
+    $employeeUrl = \Theme\Helpers\Author::url($authorId);
+
+    if ($employeeUrl) {
+        wp_safe_redirect($employeeUrl, 301);
+        exit;
+    }
+});
+
+
+/**
+ * Geen Wefabric-accounts en doorgestuurde auteursarchieven in de auteurs-sitemap
+ * van Rank Math.
+ */
+add_filter('rank_math/sitemap/author/query', function (array $args) {
+    $excludedUserIds = array_filter(
+        get_users(['fields' => 'ID']),
+        fn ($userId) => \Theme\Helpers\Author::isWefabricUserId((int) $userId) || \Theme\Helpers\Author::url((int) $userId),
+    );
+
+    $args['exclude'] = array_unique(array_merge(
+        wp_parse_id_list($args['exclude'] ?? []),
+        array_map('intval', $excludedUserIds),
+    ));
+
+    return $args;
+});
+
+
+/**
+ * Een Wefabric-account kan geen standaard auteur zijn: die naam tonen we nooit.
+ */
+add_filter('acf/validate_value/name=default_author', function ($valid, $value) {
+    if ($valid !== true || !$value) {
+        return $valid;
+    }
+
+    if (\Theme\Helpers\Author::isWefabricUserId((int) $value)) {
+        return 'Kies een auteur van de klant, geen Wefabric-account.';
+    }
+
+    return $valid;
+}, 10, 2);
+
+
+/**
+ * Laat de auteur in het Rank Math-schema van een bericht naar de werknemer
+ * verwijzen, en toon nooit een Wefabric-account als auteur.
+ */
+add_filter('rank_math/json_ld', function ($data) {
+    if (!is_singular('post') || !is_array($data)) {
+        return $data;
+    }
+
+    return \Theme\Helpers\Author::filterSchema($data, (int) get_post_field('post_author', get_the_ID()));
+}, 20);
+
+
+/**
+ * Geen "Geschreven door wefabric" in de Slack/Twitter-labels van Rank Math.
+ */
+add_filter('rank_math/opengraph/slack_enhanced_data', function ($data) {
+    if (!is_singular('post') || !is_array($data)) {
+        return $data;
+    }
+
+    if (\Theme\Helpers\Author::shouldShow((int) get_post_field('post_author', get_the_ID()))) {
+        return $data;
+    }
+
+    unset($data[__('Written by', 'seo-by-rank-math')]);
+
+    return $data;
+});
