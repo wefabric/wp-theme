@@ -18,3 +18,6 @@ This way a user can choose to select a H2 tag hierarchically but use H4 styling 
   - Normal: is for one title
   - Collection: is for several titles below eachother (useful for e.g. a title and a subtitle.), and uses the `normal` block for each title.
 
+
+## Voorbeeldafbeelding van blokken
+Zie [docs/blok-voorbeeldafbeelding.md](./docs/blok-voorbeeldafbeelding.md).

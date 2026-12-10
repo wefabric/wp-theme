@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640">
+<rect width="1200" height="640" fill="#f4f4f3"/>
+<rect x="80" y="60" width="1040" height="520" rx="10" fill="#e7e7e5" stroke="#8f8f8b" stroke-width="2" stroke-dasharray="8 6"/><circle cx="600" cy="290" r="60" fill="#ffffff" stroke="#8f8f8b" stroke-width="2"/><polyline points="591.9,273.8 573,290 591.9,306.2" fill="none" stroke="#5f5f5b" stroke-width="2.5" stroke-linecap="round"/><polyline points="608.1,273.8 627,290 608.1,306.2" fill="none" stroke="#5f5f5b" stroke-width="2.5" stroke-linecap="round"/><text x="600" y="410" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="600" fill="#5f5f5b" text-anchor="middle">Ingesloten inhoud</text>
+</svg>

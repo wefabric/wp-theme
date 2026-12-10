@@ -20,8 +20,9 @@
   "attributes": {},
   "example": {
     "attributes": {
+      "mode": "preview",
       "data": {
-        "title": "Historie van Broekens"
+        "wefabric_inserter_preview": true
       }
     }
   }
