@@ -92,8 +92,11 @@ class EmployeeSchema
 
         $person = array_filter($person);
 
+        // Verwijs met @id naar de Organization-node van Rank Math, zodat er niet per
+        // medewerker een los, anoniem bedrijf in de schema ontstaat.
         $person['worksFor'] = [
             '@type' => 'Organization',
+            '@id' => home_url('/#organization'),
             'name' => get_bloginfo('name'),
             'url' => home_url('/'),
         ];

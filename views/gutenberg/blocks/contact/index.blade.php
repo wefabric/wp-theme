@@ -149,9 +149,19 @@
                                         $countryName = isset($countryNames[$country_id]) ? $countryNames[$country_id] : $country_id;
                                     }
 
+                                    // Eigen @id plus een verwijzing naar de Organization-node van
+                                    // Rank Math, zodat Google dit als vestiging van hetzelfde bedrijf
+                                    // ziet in plaats van als een tweede, los bedrijf. Met naam erbij,
+                                    // zodat de verwijzing ook iets zegt op pagina's zonder die node.
                                     $establishmentSchema = [
                                         '@type' => 'LocalBusiness',
+                                        '@id' => home_url('/#establishment-' . $establishment_id),
                                         'name' => $establishment_title,
+                                        'parentOrganization' => [
+                                            '@type' => 'Organization',
+                                            '@id' => home_url('/#organization'),
+                                            'name' => get_bloginfo('name'),
+                                        ],
                                         'image' => get_site_icon_url(),
                                         'address' => [
                                             '@type' => 'PostalAddress',
@@ -170,26 +180,49 @@
 
                                     $openingHours = $establishment->openingHours();
                                     if ($openingHours->isNotEmpty()) {
-                                        $establishmentSchema['openingHoursSpecification'] = [];
+                                        // schema.org kent alleen Engelse dagnamen; de establishments-
+                                        // plugin slaat ze Nederlands op ("maandag"), wat Google negeert.
+                                        $schemaDays = [
+                                            'maandag' => 'Monday',
+                                            'dinsdag' => 'Tuesday',
+                                            'woensdag' => 'Wednesday',
+                                            'donderdag' => 'Thursday',
+                                            'vrijdag' => 'Friday',
+                                            'zaterdag' => 'Saturday',
+                                            'zondag' => 'Sunday',
+                                        ];
+                                        $openingHoursSpecification = [];
                                         foreach ($openingHours as $hour) {
                                             if ($hour->isClosed()) continue;
-                                            
-                                            $spec = [
-                                                '@type' => 'OpeningHoursSpecification',
-                                                'dayOfWeek' => $hour->day,
-                                                'opens' => $hour->openingHour,
-                                                'closes' => $hour->closingHour,
-                                            ];
-                                            $establishmentSchema['openingHoursSpecification'][] = $spec;
 
+                                            // Afwijkende datum (bv. feestdag) geldt alleen die dag;
+                                            // een gewone dag krijgt een Engelse dayOfWeek.
+                                            if ($hour->date) {
+                                                $when = [
+                                                    'validFrom' => $hour->date->format('Y-m-d'),
+                                                    'validThrough' => $hour->date->format('Y-m-d'),
+                                                ];
+                                            } elseif (isset($schemaDays[$hour->day])) {
+                                                $when = ['dayOfWeek' => $schemaDays[$hour->day]];
+                                            } else {
+                                                continue;
+                                            }
+
+                                            $slots = [[$hour->openingHour, $hour->closingHour]];
                                             if (!empty($hour->openingHour2) && !empty($hour->closingHour2)) {
-                                                $establishmentSchema['openingHoursSpecification'][] = [
-                                                    '@type' => 'OpeningHoursSpecification',
-                                                    'dayOfWeek' => $hour->day,
-                                                    'opens' => $hour->openingHour2,
-                                                    'closes' => $hour->closingHour2,
+                                                $slots[] = [$hour->openingHour2, $hour->closingHour2];
+                                            }
+
+                                            foreach ($slots as [$opens, $closes]) {
+                                                if (empty($opens) || empty($closes)) continue;
+                                                $openingHoursSpecification[] = ['@type' => 'OpeningHoursSpecification'] + $when + [
+                                                    'opens' => $opens,
+                                                    'closes' => $closes,
                                                 ];
                                             }
+                                        }
+                                        if ($openingHoursSpecification) {
+                                            $establishmentSchema['openingHoursSpecification'] = $openingHoursSpecification;
                                         }
                                     }
                                     \Wefabric\WPSupport\Schema\JsonLd::addSchema('establishment_' . $establishment_id, $establishmentSchema);

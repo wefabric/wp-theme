@@ -929,6 +929,17 @@ add_filter('rank_math/opengraph/facebook/type', 'force_og_type_website', 999);
 add_filter('rank_math/opengraph/facebook/og_type', 'force_og_type_website', 999);
 
 /**
+ * Rank Math laat Organization, WebSite en WebPage weg op een pagina zonder eigen
+ * schema: bij pagina's met schema "Uit" en bij CPT's met een standaardtype dat het
+ * niet automatisch plaatst (Service, Product). Daar bleef alleen een BreadcrumbList
+ * over, zonder te zeggen van welk bedrijf of welke site de pagina is. Ook de
+ * @id-verwijzingen van medewerkers en vestigingen naar #organization liepen dan dood.
+ */
+add_filter('rank_math/schema/add_global_entities', function ($canAdd) {
+    return is_singular() ? true : $canAdd;
+}, 99);
+
+/**
  * Custom translation file located in htdocs/content/languages
  */
 
