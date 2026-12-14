@@ -17,9 +17,9 @@
   "attributes": {},
   "example": {
     "attributes": {
+      "mode": "preview",
       "data": {
-        "text": "This is an example text field",
-        "text_area": "This is an example text area field"
+        "wefabric_inserter_preview": true
       }
     }
   }
