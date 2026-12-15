@@ -1214,22 +1214,6 @@ add_filter('rank_math/sitemap/author/query', function (array $args) {
 
 
 /**
- * Een Wefabric-account kan geen standaard auteur zijn: die naam tonen we nooit.
- */
-add_filter('acf/validate_value/name=default_author', function ($valid, $value) {
-    if ($valid !== true || !$value) {
-        return $valid;
-    }
-
-    if (\Theme\Helpers\Author::isWefabricUserId((int) $value)) {
-        return 'Kies een auteur van de klant, geen Wefabric-account.';
-    }
-
-    return $valid;
-}, 10, 2);
-
-
-/**
  * Laat de auteur in het Rank Math-schema van een bericht naar de werknemer
  * verwijzen, en toon nooit een Wefabric-account als auteur.
  */

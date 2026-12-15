@@ -130,10 +130,6 @@ class Author
             return null;
         }
 
-        if (static::isWefabricUser($user)) {
-            return null;
-        }
-
         return $userId;
     }
 
