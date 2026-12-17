@@ -1214,6 +1214,23 @@ add_filter('rank_math/sitemap/author/query', function (array $args) {
 
 
 /**
+ * Gravity Forms laadt de stylesheet van het Orbital-thema als los bestand, ook
+ * als dat bestand leeg is. Dat is een overbodige render-blocking request.
+ */
+add_action('wp_print_styles', function () {
+    if (!wp_style_is('gravity_forms_orbital_theme', 'enqueued') || !defined('GF_PLUGIN_DIR_PATH')) {
+        return;
+    }
+
+    $file = GF_PLUGIN_DIR_PATH . 'assets/css/dist/gravity-forms-orbital-theme.min.css';
+
+    if (is_file($file) && filesize($file) === 0) {
+        wp_dequeue_style('gravity_forms_orbital_theme');
+    }
+}, 100);
+
+
+/**
  * Laat de auteur in het Rank Math-schema van een bericht naar de werknemer
  * verwijzen, en toon nooit een Wefabric-account als auteur.
  */
