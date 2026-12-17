@@ -1242,3 +1242,79 @@ add_filter('rank_math/opengraph/slack_enhanced_data', function ($data) {
 
     return $data;
 });
+
+
+/**
+ * SEO-audit: Rank Math zet standaard een Article-node op pagina's en de homepage.
+ * Dat zijn geen redactionele pagina's; de WebPage-node (add_global_entities) volstaat.
+ * Berichten en andere post types blijven ongemoeid.
+ */
+add_filter('rank_math/json_ld', function ($data) {
+    if (!is_array($data) || !(is_page() || is_front_page())) {
+        return $data;
+    }
+
+    $articleTypes = ['article', 'blogposting', 'newsarticle'];
+
+    foreach ($data as $key => $node) {
+        $type = is_array($node) ? ($node['@type'] ?? null) : null;
+        $types = array_map('strtolower', array_map('strval', (array) $type));
+
+        if ($types && array_intersect($types, $articleTypes)) {
+            unset($data[$key]);
+        }
+    }
+
+    return $data;
+}, 30);
+
+/**
+ * SEO-audit: het logo in het Organization-schema wees naar een dev/staging-domein
+ * (bijv. klant.wefabric.nl). Herschrijf zo'n host naar het live domein.
+ */
+add_filter('rank_math/json_ld', function ($data) {
+    if (!is_array($data)) {
+        return $data;
+    }
+
+    $siteHost = wp_parse_url(home_url(), PHP_URL_HOST);
+
+    if (!$siteHost || str_ends_with($siteHost, '.wefabric.nl')) {
+        return $data;
+    }
+
+    $fix = static function ($value) use (&$fix, $siteHost) {
+        if (is_array($value)) {
+            return array_map($fix, $value);
+        }
+
+        if (is_string($value) && preg_match('~^(https?://)[a-z0-9-]+\.wefabric\.nl(?=[/?#]|$)~i', $value)) {
+            return preg_replace('~^(https?://)[a-z0-9-]+\.wefabric\.nl~i', '${1}' . $siteHost, $value);
+        }
+
+        return $value;
+    };
+
+    return $fix($data);
+}, 40);
+
+/**
+ * SEO-audit: hoofdletter-URL's (/NIEUWS/) gaven 200 in plaats van een 301 naar de
+ * kleine-letter variant.
+ */
+add_action('template_redirect', function () {
+    if (is_admin() || is_404() || !in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
+        return;
+    }
+
+    $uri = $_SERVER['REQUEST_URI'] ?? '';
+    $path = (string) wp_parse_url($uri, PHP_URL_PATH);
+
+    if ($path === '' || $path === strtolower($path) || preg_match('~/(cms|content|wp-json)(/|$)~i', $path)) {
+        return;
+    }
+
+    $query = wp_parse_url($uri, PHP_URL_QUERY);
+    wp_safe_redirect(home_url(strtolower($path)) . ($query ? '?' . $query : ''), 301);
+    exit;
+}, 1);
